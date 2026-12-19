@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Magic Heist · Zhan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#15101b;--bg2:#1f1828;--ink:#f3ecdf;--mute:#b4a9bd;--gold:#e6b85c;--act:#c9303f;--line:#3b2f48}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Manrope,system-ui,sans-serif}
+h1,h2,h3{font-family:"Playfair Display",Georgia,serif;line-height:1.05;margin:0 0 .4em}
+a{color:var(--gold)}
+.hero{min-height:56vh;display:flex;align-items:flex-end;background:linear-gradient(180deg,#15101b30,#15101bf0 75%),url(assets/cover.jpg) center/cover}
+.wrap{max-width:1100px;margin:0 auto;padding:0 18px;width:100%}
+.hero .wrap{padding-block:40px}
+h1{font-size:clamp(40px,7vw,68px);font-weight:900}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:26px 0}
+.stats div{background:var(--bg2);border:2px solid var(--line);border-radius:14px;padding:14px 16px}
+.stats b{display:block;font-family:"Playfair Display";font-size:30px;color:var(--gold)}
+.stats small{color:var(--mute)}
+.lessons{display:grid;gap:16px;margin:18px 0 60px}
+.card{display:grid;grid-template-columns:220px minmax(0,1fr);background:var(--bg2);border:2px solid var(--line);border-radius:16px;overflow:hidden;text-decoration:none;color:var(--ink)}
+.card:hover{border-color:var(--act)}
+.card img{width:100%;height:100%;min-height:170px;object-fit:cover;object-position:50% 20%}
+.card div{padding:18px 20px}
+.card p{margin:4px 0;color:var(--mute)}
+.tag{display:inline-block;background:var(--act);color:#fff;border-radius:20px;padding:2px 12px;font-size:14px;font-weight:800}
+.mat{display:flex;gap:12px;flex-wrap:wrap;margin-top:8px;font-size:15px}
+@media(max-width:640px){.card{grid-template-columns:1fr}.card img{height:180px}}
+</style>
+</head>
+<body>
+<header class="hero"><div class="wrap">
+<p style="color:var(--gold);font-weight:800;margin:0 0 6px">English &amp; IELTS Academic · goal: Band 6, March 2027</p>
+<h1>The Magic Heist</h1>
+<p style="max-width:60ch">London, fog and a little dark magic. Zhan is the boss of a new crew, planning to steal the Crown of Echoes. Every chapter is one lesson.</p>
+</div></header>
+<main class="wrap">
+<div class="stats">
+<div><small>Rank</small><b>Runner</b><small>Rep 160 / 260</small></div>
+<div><small>Cash</small><b>£50</b></div>
+<div><small>Crew</small><b>Barnaby</b><small>forger</small></div>
+<div><small>Legend stars</small><b>0</b></div>
+</div>
+<h2>Chapters</h2>
+<div class="lessons">
+<!-- LESSONS: add new lessons at the top -->
+<a class="card" href="lessons/2026-12-19-chapter-1-the-crew/"><img src="lessons/2026-12-19-chapter-1-the-crew/img/finch.jpg" alt=""><div>
+<span class="tag">Chapter 1 · done</span>
+<h3 style="margin-top:10px">The Crew</h3>
+<p>Present Simple vs Continuous, stative verbs, -ed / -ing, make / do, gang slang. Recruited Barnaby Vane.</p>
+<p>Saturday, the nineteenth of December</p>
+</div></a>
+</div>
+<h2>Materials</h2>
+<div class="mat" style="margin-bottom:60px">
+<a href="lessons/2026-12-19-chapter-1-the-crew/materials/Zhan_Heist_Chapter1_Homework.pdf">Chapter 1 · Homework (PDF)</a>
+<a href="lessons/2026-12-19-chapter-1-the-crew/materials/Zhan_Heist_Chapter1_Reference.pdf">Chapter 1 · Reference sheet (PDF)</a>
+</div>
+</main>
+</body>
+</html>
