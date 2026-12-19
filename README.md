@@ -1,6 +1,6 @@
 # The Magic Heist · Zhan
 
-One-on-one English lessons for Zhan, built as a story campaign: Zhan is the boss of a crew in a magical London, planning to steal the Crown of Echoes. Goal: IELTS Academic, Band 6, March 2027. Two lessons a week, 60 minutes each.
+One-on-one English lessons for Zhan, built as a story campaign: Zhan is the boss of a crew in a magical London, planning to steal the Crown of Echoes. Goal: IELTS Academic, Band 6, April 2027. Two lessons a week, 60 minutes each.
 
 Site: https://avolineproduction-eng.github.io/zhan-magic-heist/
 
