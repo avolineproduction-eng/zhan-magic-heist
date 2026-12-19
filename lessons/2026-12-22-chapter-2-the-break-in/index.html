@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Magic Heist Chapter 2 The Break-in</title>
+<meta name="claude:search" content="Chapter 2 of a one-on-one English story campaign set in a magical Victorian London crime caper. After a break-in at a magic bank the student checks homework, learns police words, studies Past Simple vs Past Continuous with when/while and used to, fills in a witness statement, reads a newspaper report (IELTS True/False/Not Given), chooses to spy from a rooftop or a sewer and completes an IELTS Listening Part 1 form, then survives an interrogation by an inspector and answers IELTS Speaking Part 1 questions. Voiced narrator, reputation, ranks, cash, save code. Looks like a foggy police station at night with brass, paper files and gaslight.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Special+Elite&family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#15101b;--bg2:#1f1828;--card:#2a2134;--ink:#f3ecdf;--mute:#b4a9bd;--brass:#e6b85c;--act:#c9303f;--paper:#f0e4cb;--red:#ff6b6b;--ok:#5fd09a;--line:#3b2f48;--deep:#0e0a13}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg) radial-gradient(90% 60% at 100% 0%,#2b1830,transparent 70%) fixed;color:var(--ink);font:17px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Playfair Display",Georgia,serif;line-height:1.05;margin:0 0 .4em}h1{font-size:clamp(36px,6vw,58px);font-weight:900}h2{font-size:clamp(28px,4vw,42px)}h3{font-size:22px}
+button{font:inherit;font-weight:800;cursor:pointer;border:0;border-radius:10px;min-height:46px;padding:0 20px;background:var(--act);color:#fff;box-shadow:0 4px 0 #7c1824}
+button:active{transform:translateY(2px);box-shadow:0 2px 0 #7c1824}
+button.ghost{background:transparent;color:var(--ink);border:2px solid var(--line);box-shadow:none}
+button:disabled{opacity:.45;cursor:default}
+.opts button,.pairs button,.tf button,.words button,.tabs button,.door,.wc .pl,.sort button,#top button{box-shadow:none!important}
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--brass);outline-offset:2px}
+input,textarea,select{font:inherit;font-size:17px;color:var(--ink);background:var(--deep);border:2px solid var(--line);border-radius:8px;padding:8px 10px}
+[hidden]{display:none!important}
+.wrap{max-width:1180px;margin:0 auto;padding:0 18px}
+.ru{color:var(--mute);font-size:15px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+#top{position:sticky;top:0;z-index:20;background:#0e0a13ee;backdrop-filter:blur(6px);border-bottom:2px solid var(--line)}
+#top .wrap{display:flex;gap:14px;align-items:center;flex-wrap:wrap;padding-block:8px}
+#top b.logo{font-family:"Playfair Display";font-weight:900;font-size:20px;color:var(--brass)}
+.stat{display:flex;flex-direction:column;font-size:12px;color:var(--mute);line-height:1.2}
+.stat strong{font-size:17px;color:var(--ink)}
+#repbar{width:140px;height:8px;background:var(--deep);border-radius:4px;overflow:hidden;margin-top:3px}#repbar i{display:block;height:100%;background:var(--brass);width:0;transition:width .5s}
+#top select{min-height:40px;font-size:15px;padding:4px 8px;margin-inline-start:auto}
+#snd{min-height:40px;padding:0 12px;font-size:14px}
+#toast{position:fixed;right:16px;top:76px;z-index:40;display:grid;gap:6px;pointer-events:none}
+#toast div{background:var(--card);border:2px solid var(--brass);padding:8px 14px;border-radius:10px;font-weight:800;animation:pop 2.2s forwards}
+@media(max-width:600px){#toast div{font-size:13px;padding:4px 10px}#top .wrap{gap:10px}.stat{font-size:11px}.stat strong{font-size:15px}#repbar{width:90px}}
+#toast div.neg{border-color:var(--red);color:#ffb3aa}
+@keyframes pop{0%{opacity:0;transform:translateY(-8px)}10%,80%{opacity:1;transform:none}100%{opacity:0}}
+</style>
+<header id="top"><div class="wrap">
+  <b class="logo">The Magic Heist</b>
+  <div class="stat">Rank<strong id="rank">Street Kid</strong></div>
+  <div class="stat">Reputation<strong id="rep">0</strong><span id="repbar"><i></i></span></div>
+  <div class="stat">Cash<strong id="cash">£0</strong></div>
+  <div class="stat">Crew<strong id="crewc">just you</strong></div>
+  <select id="jump" aria-label="Jump to stage"></select>
+  <button class="ghost" id="snd">Sound on</button>
+</div></header>
+<div id="toast"></div>
+
+<style>
+.scene{position:relative;min-height:calc(100vh - 66px);display:flex;align-items:flex-end;background-size:cover;background-position:center}
+.scene::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#15101b40 0%,#15101bd9 58%,var(--bg) 100%),radial-gradient(120% 80% at 80% 0%,#c9303f22,transparent 60%)}
+.scene .wrap{position:relative;width:100%;padding-block:48px 40px}
+.panel{background:var(--bg2);border:2px solid var(--line);border-radius:16px;padding:22px}
+.voice{display:flex;gap:12px;align-items:flex-start;background:var(--deep)cc;border-left:4px solid var(--act);border-radius:10px;padding:14px 16px;max-width:760px;margin:16px 0}
+.voice b{color:var(--brass);white-space:nowrap}
+.av{width:64px;height:64px;border-radius:50%;object-fit:cover;object-position:50% 18%;flex:none;border:2px solid var(--brass)}
+.duo{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:28px;align-items:start}.duo>img{width:100%;border-radius:16px;border:3px solid var(--line);position:sticky;top:84px}
+@media(max-width:800px){.duo{grid-template-columns:1fr}.duo>img{display:none}}
+.mug{float:right;width:120px;height:150px;object-fit:cover;object-position:50% 15%;margin:0 0 10px 14px;filter:grayscale(.5) sepia(.35);border:4px solid #fff;transform:rotate(2deg);box-shadow:0 4px 10px #0006}
+.voice button{min-height:38px;padding:0 12px;font-size:14px;flex:none}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.stage{padding:34px 0 80px}
+.kicker{color:var(--brass);font-weight:800;margin:0 0 6px}
+.next{margin-top:26px;display:flex;gap:12px;flex-wrap:wrap}
+.paper{align-self:start;background:var(--paper);color:#2a2116;border-radius:6px;padding:22px 24px;font-family:"Special Elite",Courier,monospace;box-shadow:0 10px 30px #0008;font-size:17px}
+.paper h3{font-family:"Special Elite";color:#7a1f14}
+</style>
+<main id="app"></main>
+
+<style>
+.q{background:var(--bg2);border:2px solid var(--line);border-radius:14px;padding:20px;max-width:860px}
+.q .txt{font-size:clamp(20px,2.6vw,26px);font-weight:600;margin:0 0 14px}
+.q .gapw{color:var(--brass);border-bottom:2px dashed var(--brass);padding:0 .3em}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.opts button{background:var(--card);color:var(--ink);border:2px solid var(--line);text-align:start;font-weight:600;padding:10px 14px;min-height:52px}
+.opts button.good{border-color:var(--ok);background:#1d3b2e}
+.opts button.bad{border-color:var(--red);background:#4a1d26}
+.ex{margin-top:12px;padding:10px 14px;border-radius:10px;background:var(--deep);display:none}
+.ex.on{display:block}
+.prog{display:flex;gap:4px;margin:0 0 14px}.prog i{flex:1;height:6px;border-radius:3px;background:var(--line)}.prog i.y{background:var(--ok)}.prog i.n{background:var(--red)}.prog i.c{background:var(--brass)}
+</style>
+
+<style>
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px;margin-top:18px}
+.wc{background:var(--paper);color:#2a2116;border-radius:10px;padding:16px;min-height:170px;display:flex;flex-direction:column;gap:6px;cursor:pointer;border:3px solid transparent;position:relative}
+.wc .w{font-family:"Playfair Display";font-weight:900;font-size:24px;line-height:1.1}
+.wc .d{font-size:14px}
+.wc .r{font-family:"Special Elite";color:#7a1f14;display:none}
+.wc.open .r{display:block}
+.wc .e{font-size:14px;font-style:italic;display:none}.wc.open .e{display:block}
+.wc img{width:100%;height:70px;object-fit:cover;border-radius:6px}
+.wc .pl{position:absolute;right:10px;top:10px;min-height:34px;padding:0 10px;font-size:13px;background:#2a2116;color:var(--paper)}
+.pairs{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:16px;margin-top:16px}
+.pairs .col{display:grid;gap:8px;align-content:start}
+.pairs button{background:var(--card);color:var(--ink);border:2px solid var(--line);font-weight:600;text-align:start;padding:8px 12px}
+.pairs button.sel{border-color:var(--brass)}
+.pairs button.done{opacity:.35;border-color:var(--ok)}
+.pairs button.err{border-color:var(--red)}
+.sort{display:grid;gap:10px;margin-top:14px;max-width:760px}
+.sort .it{display:flex;gap:10px;align-items:center;flex-wrap:wrap;background:var(--bg2);border:2px solid var(--line);border-radius:10px;padding:10px 14px;font-size:20px}
+.sort .it span{flex:1 1 200px}
+.sort .it button{min-height:42px}
+.sort .it.y{border-color:var(--ok)}.sort .it.n{border-color:var(--red)}
+</style>
+
+<style>
+.rules{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;margin-top:16px}
+.rule{background:var(--bg2);border:2px solid var(--line);border-radius:14px;padding:22px;font-size:19px}
+.rule h3{color:var(--brass)}
+.rule .f{font-size:24px;font-weight:800;background:var(--deep);border-radius:8px;padding:8px 12px;margin:8px 0}
+.rule .ex2{font-size:20px;border-left:3px solid var(--brass);padding-left:10px;margin:6px 0}
+.mk{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}.mk span{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:2px 12px;font-size:16px}
+@media(max-width:800px){.rules,.pairs{grid-template-columns:1fr}}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.tabs button{min-height:40px}.tabs button[aria-current=true]{background:var(--act);color:#fff}.tabs button:not([aria-current=true]){background:transparent;color:var(--ink);border:2px solid var(--line)}
+</style>
+
+<style>
+.fork{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;margin-top:20px}
+.door{border-radius:16px;overflow:hidden;border:3px solid var(--line);background:var(--bg2);cursor:pointer;text-align:start;padding:0;color:var(--ink);font-weight:400}
+.door img{width:100%;height:340px;object-fit:cover;object-position:50% 20%;display:block}
+.door div{padding:16px 18px}
+.door:hover{border-color:var(--act);transform:translateY(-3px)}.door{transition:transform .2s,border-color .2s}
+@media(max-width:800px){.fork{grid-template-columns:1fr}}
+.spy{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:20px;margin-top:16px;align-items:start}
+.spy img{width:100%;border-radius:14px;border:3px solid #000;filter:sepia(.25) contrast(1.05)}
+.gaps{display:grid;gap:10px}
+.gaps .g{display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:var(--bg2);border:2px solid var(--line);border-radius:10px;padding:10px 12px;font-size:19px}
+.gaps input{width:170px}
+.gaps .g.y{border-color:var(--ok)}.gaps .g.n{border-color:var(--red)}
+.gaps small{color:var(--mute);width:100%}
+@media(max-width:800px){.spy{grid-template-columns:1fr}}
+.tf{display:grid;gap:10px;margin-top:10px}
+.tf .s{background:var(--bg2);border:2px solid var(--line);border-radius:10px;padding:12px 14px}
+.tf .s p{margin:0 0 8px;font-size:19px;font-weight:600}
+.tf .s .row button{min-height:40px;background:var(--card);color:var(--ink);border:2px solid var(--line)}
+.tf .s.y{border-color:var(--ok)}.tf .s.n{border-color:var(--red)}
+</style>
+
+<style>
+.tape{display:flex;gap:14px;align-items:center;flex-wrap:wrap;background:var(--deep);border:2px solid var(--line);border-radius:14px;padding:14px 18px;margin:14px 0}
+.tape .bar{flex:1 1 180px;height:8px;background:var(--line);border-radius:4px;overflow:hidden}.tape .bar i{display:block;height:100%;width:0;background:var(--brass)}
+.chat{display:grid;gap:10px;max-width:860px}
+.bub{background:var(--paper);color:#2a2116;border-radius:14px 14px 14px 4px;padding:12px 16px;font-size:20px;max-width:640px}
+.bub.me{background:#3a2a4a;color:var(--ink);border-radius:14px 14px 4px 14px;justify-self:end}
+.strikes{display:flex;gap:6px}.strikes i{width:22px;height:22px;border-radius:50%;border:2px solid var(--red)}.strikes i.x{background:var(--red)}
+</style>
+
+<style>
+.poster{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;margin-top:14px;align-items:start}
+.wanted{background:#e8d9b5;color:#2a1a0c;border-radius:4px;padding:26px;font-family:"Special Elite";min-height:420px;box-shadow:0 12px 36px #000a;transform:rotate(-1deg)}
+.wanted h2{font-family:"Playfair Display";font-weight:900;font-size:clamp(40px,6vw,64px);text-align:center;color:#6d1a10;margin:0}
+.wanted .sub{text-align:center;font-size:22px;border-block:2px solid #2a1a0c;padding:4px 0;margin:8px 0 14px}
+.wanted p{white-space:pre-wrap;font-size:18px;margin:0}
+#ptext{width:100%;min-height:300px;line-height:1.6}
+.checks{display:grid;gap:4px;margin-top:10px;font-size:15px}.checks div::before{content:"○ ";color:var(--mute)}.checks div.y::before{content:"● ";color:var(--ok)}
+@media(max-width:800px){.poster{grid-template-columns:1fr}}
+.res{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin:18px 0}
+.res div{background:var(--bg2);border:2px solid var(--line);border-radius:14px;padding:16px}
+.res b{display:block;font-family:"Playfair Display";font-size:34px;color:var(--brass)}
+.perks{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin:10px 0}.perks div{background:#0e0a13aa;border:2px solid var(--line);border-radius:12px;padding:12px 14px;display:grid;gap:4px}.perks div.on{border-color:var(--brass)}.perks b{color:var(--brass)}
+.gear{display:flex;flex-wrap:wrap;gap:8px}.gear span{background:var(--card);border:2px solid var(--brass);border-radius:20px;padding:4px 14px}
+.note{background:var(--paper);color:#2a2116;font-family:"Special Elite";padding:18px;border-radius:4px;transform:rotate(1deg);max-width:420px;box-shadow:0 8px 24px #0009}
+.words{display:flex;flex-wrap:wrap;gap:6px;font-size:22px;margin:6px 0}
+.words button{background:var(--card);color:var(--ink);border:2px solid var(--line);font-weight:600;min-height:44px;padding:0 12px}
+.words button.bad{border-color:var(--red);background:#4a1d26}.words button.good{border-color:var(--ok);background:#1d3b2e}
+textarea.code{width:100%;min-height:90px;font-size:13px}
+</style>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const KEY='heist-zhan-ch2';
+const RANKS=[[0,'Street Kid'],[120,'Runner'],[260,'Fixer'],[450,'Boss'],[700,'Legend']];
+const PERKS=[['runner','Runner',"Informant's tip: one hint on a test","Подсказка информатора: один раз можно попросить подсказку на тесте"],
+ ['fixer','Fixer','Second chance in talks (once per chapter)','Вторая попытка в переговорах: третий удар не засчитывается (раз за главу)'],
+ ['boss','Boss','You choose where the crew goes first next chapter','В следующей главе ты сам выбираешь, куда банда идёт первой'],
+ ['legend','Legend','You choose the topic of one lesson + the Legend title','Сам выбираешь тему одного урока + титул Legend навсегда']];
+const blank=()=>({legend:0,earned:[],perks:[],usedSecond:false,usedTip:false,name:'Zhan',rep:0,cash:0,gear:[],crew:[],route:null,stage:0,log:[],res:{},hw:{},speak:{},sdFails:0,sound:true,base:null,loaded:false});
+let S=blank();
+try{const s=JSON.parse(localStorage.getItem(KEY));if(s)S=Object.assign(blank(),s)}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+window.claude?.hot?.snapshot?.(()=>S);
+
+/* ---------- sound ---------- */
+let AC=null;const ac=()=>AC||(AC=new (window.AudioContext||window.webkitAudioContext)());
+function tone(freqs,dur=.12,type='sine',vol=.12){if(!S.sound)return;try{const c=ac();let t=c.currentTime;freqs.forEach(f=>{const o=c.createOscillator(),g=c.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.001,t+dur);o.connect(g).connect(c.destination);o.start(t);o.stop(t+dur);t+=dur*.8})}catch(e){}}
+const sClick=()=>tone([1400],.03,'triangle',.06);
+const sGood=()=>tone([660,880,1320],.11,'triangle',.1);
+const sBad=()=>tone([180,120],.18,'sawtooth',.06);
+const sCoin=()=>tone([1500,2000],.07,'square',.04);
+let VO=new Audio();
+function voice(f){VO.pause();if(!S.sound||!f)return;VO=new Audio('audio/'+f+'.mp3');VO.play().catch(()=>{})}
+const say=(f,who,text)=>`<div class="voice">${who==='Finch'?'<img class="av" src="img/finch.jpg" alt="Finch">':''}<button class="ghost" data-vo="${f}">▶ Play</button><div><b>${who}:</b> ${text}</div></div>`;
+
+/* ---------- reputation ---------- */
+const rankOf=r=>RANKS.filter(x=>r>=x[0]).pop()[1];
+function toast(t,neg){const d=document.createElement('div');d.textContent=t;if(neg)d.className='neg';const tb=$('toast');tb.appendChild(d);while(tb.children.length>4)tb.firstElementChild.remove();setTimeout(()=>d.remove(),2300)}
+function hud(){const r=S.rep,i=RANKS.findIndex(x=>x[1]===rankOf(r)),lo=RANKS[i][0],hi=(RANKS[i+1]||[lo+300])[0];
+  $('rank').textContent=rankOf(r)+(S.legend?' ★'+S.legend:'');$('rep').textContent=r+(RANKS[i+1]?' / '+hi:'');$('repbar').firstElementChild.style.width=Math.min(100,(r-lo)/(hi-lo)*100)+'%';
+  $('cash').textContent='£'+S.cash;$('crewc').textContent=S.crew.length?S.crew.join(', '):'just you';$('snd').textContent=S.sound?'Sound on':'Sound off';save()}
+function rep(n,why){const before=rankOf(S.rep);S.rep=Math.max(0,S.rep+n);toast((n>0?'+':'')+n+' Rep'+(why?' · '+why:''),n<0);
+  const after=rankOf(S.rep);if(after!==before){toast('New rank: '+after,n<0);if(n>0)tone([523,659,784,1046],.16,'triangle',.1)}
+  PERKS.forEach(p=>{if(S.rep>=RANKS.find(r=>r[1]===p[1])[0]&&!S.perks.includes(p[0])){S.perks.push(p[0]);S.earned.push(p[1]+': '+p[2]);toast('Reward unlocked: '+p[2])}});
+  if(S.rep>=700){S.legend=(S.legend||0)+1;S.rep=0;S.perks=[];toast('LEGEND ★'+S.legend+'! Reputation starts again from zero');tone([523,659,784,1046,1318,1568],.16,'triangle',.12)}
+  hud()}
+function cash(n){S.cash=Math.max(0,S.cash+n);if(n>0)sCoin();toast((n>0?'+£':'−£')+Math.abs(n),n<0);hud()}
+function gear(g){if(!S.gear.includes(g)){S.gear.push(g);toast('New gear: '+g);tone([880,1175,1568],.12,'triangle',.08);hud()}}
+function logMiss(where,q,given,right){S.log.push(`${where}: ${q} → "${given}" (correct: ${right})`);save()}
+
+/* ---------- generic multiple choice, one at a time ---------- */
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+function mc(box,items,o){let i=0,score=0;const res=[];
+  const draw=()=>{if(i>=items.length){o.done(score);return}const it=items[i];const opts=shuf(it.o);
+    box.innerHTML=`<div class="q"><div class="prog">${items.map((_,k)=>`<i class="${k<i?(res[k]?'y':'n'):k===i?'c':''}"></i>`).join('')}</div>
+      ${it.who?`<div class="row" style="align-items:flex-end;margin-bottom:12px;flex-wrap:nowrap">${o.av?`<img class="av" src="img/${o.av}.jpg" alt="">`:''}<div class="bub">${esc(it.who)}</div></div>`:''}
+      <p class="txt">${esc(it.q).replace('___','<span class="gapw">&nbsp;?&nbsp;</span>')}</p>
+      <div class="opts">${opts.map(x=>`<button data-o="${esc(x)}">${esc(x)}</button>`).join('')}</div>
+      <div class="row" style="margin-top:12px">${o.hint?`<button class="ghost" id="hintb">Bribe Finch for a hint (−£100)</button>`:''}${S.perks.includes('runner')&&!S.usedTip?`<button class="ghost" id="tipb">Informant's tip (Runner reward, once)</button>`:''}</div>
+      <div class="ex" id="exb"></div><div class="next" id="nx" hidden><button id="nb">Next</button></div></div>`;
+    box.querySelectorAll('.opts button').forEach(b=>b.onclick=()=>{if(box.querySelector('.opts').dataset.done)return;
+      const ok=b.dataset.o===it.a;
+      if(o.retry&&!ok){b.classList.add('bad');b.disabled=true;sBad();o.wrong?.(it,b.dataset.o);logMiss(o.tag,it.q||(it.who?`"${it.who}"`:""),b.dataset.o,it.a);if(o.stop?.()){return}return}
+      box.querySelector('.opts').dataset.done=1;res[i]=ok;
+      box.querySelectorAll('.opts button').forEach(x=>{if(x.dataset.o===it.a)x.classList.add('good');else if(x===b)x.classList.add('bad');x.disabled=true});
+      if(ok){score++;sGood();o.right?.(it)}else{sBad();o.wrong?.(it,b.dataset.o);logMiss(o.tag,it.q||(it.who?`"${it.who}"`:""),b.dataset.o,it.a)}
+      const ex=$('exb');ex.innerHTML=(ok?'<b style="color:var(--ok)">Right.</b> ':'<b style="color:var(--red)">Not quite.</b> ')+(it.ex?esc(it.ex):'');ex.classList.add('on');
+      $('nx').hidden=false;$('nb').focus()});
+    if(o.retry)box.querySelectorAll('.opts button').forEach(b=>{const f=b.onclick;b.onclick=()=>{if(b.dataset.o===it.a){box.querySelector('.opts').dataset.done=1;res[i]=!box.querySelector('.opts .bad');box.querySelectorAll('.opts button').forEach(x=>x.disabled=true);b.classList.add('good');sGood();o.right?.(it);if(it.ex){$('exb').innerHTML=esc(it.ex);$('exb').classList.add('on')}$('nx').hidden=false;$('nb').focus()}else f()}});
+    const hb=$('hintb');if(hb){hb.disabled=S.cash<100;hb.onclick=()=>{const wrong=[...box.querySelectorAll('.opts button')].filter(x=>x.dataset.o!==it.a&&!x.disabled);if(!wrong.length)return;cash(-100);wrong[0].disabled=true;wrong[0].style.opacity=.25;hb.disabled=true}}
+    const tb=$('tipb');if(tb){tb.onclick=()=>{const wrong=[...box.querySelectorAll('.opts button')].filter(x=>x.dataset.o!==it.a&&!x.disabled);if(!wrong.length)return;S.usedTip=true;save();wrong[0].disabled=true;wrong[0].style.opacity=.25;tb.remove();toast("Informant's tip used")}}
+    $('nb').onclick=()=>{i++;draw()}};
+  draw()}
+
+
+/* ---------- extra styles ---------- */
+document.head.insertAdjacentHTML('beforeend',`<style>
+.form{background:#f4ecd8;color:#2a2116;border-radius:6px;padding:22px 24px;font-family:"Special Elite",Courier,monospace;box-shadow:0 10px 30px #0008;max-width:760px}
+.form h3{font-family:"Special Elite";color:#7a1f14;margin-bottom:4px}
+.form .fr{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:8px 0;border-bottom:1px dashed #b9a982;font-size:19px}
+.form .fr b{min-width:24px;color:#7a1f14}
+.form input{background:#fffaf0;color:#2a2116;border-color:#b9a982;width:200px}
+.form .fr.y input{border-color:#1f8a52;background:#e3f6ea}.form .fr.n input{border-color:#c0392b;background:#fbe3e0}
+.form .fr .ans{font-family:Manrope;font-size:14px;color:#7a1f14}
+.news{background:#efe6cf;color:#1e1a14;border-radius:4px;padding:22px 26px;font-family:Georgia,serif;box-shadow:0 10px 30px #0008;align-self:start}
+.news .mast{font-family:"Playfair Display";font-weight:900;font-size:30px;text-align:center;border-bottom:3px double #1e1a14;padding-bottom:4px}
+.news .date{text-align:center;font-size:13px;letter-spacing:.1em;margin:4px 0 10px}
+.news h3{font-family:"Playfair Display";font-size:24px;margin:8px 0}
+.news p{font-size:17px;line-height:1.55;margin:0 0 10px}
+.hw{display:grid;gap:12px;max-width:900px;margin-top:12px}
+.hw .it{background:var(--bg2);border:2px solid var(--line);border-radius:12px;padding:14px 16px}
+.hw .it.done{border-color:var(--brass)}
+.hw .row button{min-height:40px}
+.hw .row button[aria-pressed=true]{background:var(--act);color:#fff;border-color:var(--act)}
+.speak{display:grid;gap:12px;max-width:900px}
+.speak .sq{background:var(--bg2);border:2px solid var(--line);border-radius:12px;padding:14px 16px}
+.speak .sq p{font-size:21px;font-weight:600;margin:0 0 8px}
+.speak .sq.done{border-color:var(--brass)}
+.speak .row button[aria-pressed=true]{background:var(--act);color:#fff;border-color:var(--act)}
+</style>`);
+
+/* ---------- save import ---------- */
+const DEFAULT_CODE='eyJjaCI6MSwibGVnZW5kIjowLCJlYXJuZWQiOlsiUnVubmVyOiBJbmZvcm1hbnQncyB0aXA6IG9uZSBoaW50IG9uIGEgdGVzdCJdLCJwZXJrcyI6WyJydW5uZXIiXSwibmFtZSI6IlpoYW4iLCJyZXAiOjE2MCwiY2FzaCI6NTAsImNyZXciOlsiQmFybmFieSJdLCJnZWFyIjpbIkJhcm5hYnkncyBmYWtlIGJhbmsgcGFzcyIsIldhbnRlZCBwb3N0ZXIgb24gdGhlIHB1YiB3YWxsIl0sInJvdXRlIjoibWFya2V0IiwicmVzIjp7InRyaWFsIjo1LCJncmFtIjoxMiwicGxheXMiOjIsImxpc3RlbiI6M30sImdyYWRlIjoiZ29vZCJ9';
+function decode(c){c=String(c||'').trim();const m=c.match(/SAVE CODE:\s*(\S+)/);if(m)c=m[1];return JSON.parse(decodeURIComponent(escape(atob(c))))}
+function loadCode(c){const d=decode(c);if(!d||typeof d.rep!=='number')throw new Error('bad');const snd=S.sound;S=blank();S.sound=snd;
+  Object.assign(S,{legend:d.legend||0,earned:d.earned||[],perks:d.perks||[],name:d.name||'Zhan',rep:d.rep,cash:d.cash||0,gear:d.gear||[],crew:d.crew||[],loaded:true,from:d.ch||1});
+  S.base=JSON.stringify({legend:S.legend,earned:S.earned,perks:S.perks,name:S.name,rep:S.rep,cash:S.cash,gear:S.gear,crew:S.crew,from:S.from});save();hud()}
+if(!S.loaded){try{loadCode(DEFAULT_CODE)}catch(e){}}
+
+/* ---------- content ---------- */
+const DEBTS=[
+{q:"We don't have ___ time. The guards come at ten.",o:["much","many","a few"],a:"much",ex:"time здесь неисчисляемое → much. many / a few — для того, что считаем."},
+{q:"There are only ___ guards at night.",o:["a few","a little","much"],a:"a few",ex:"guards можно посчитать → a few (несколько)."},
+{q:"Could you ___ me a favour, Barnaby?",o:["do","make"],a:"do",ex:"do somebody a favour. В прошлый раз ты дважды сказал make — запомни!"},
+{q:"When I was young, I ___ live near the docks.",o:["used to","was used to","use to"],a:"used to",ex:"used to + глагол = раньше так было. was used to = «привык к», это другое."},
+{q:"I ___ a crew. We ___ big jobs.",o:["run … do","am running … make","runs … do"],a:"run … do",ex:"Это твоя работа вообще, а не «прямо сейчас» → Present Simple. do a job."},
+{q:"Look at his hands! They ___ very fast.",o:["are moving","is moving","moves"],a:"are moving",ex:"they → are. Look! → Present Continuous."}
+];
+const WORDS=[
+["witness","свидетель","a person who saw a crime","The witness saw a man in a black coat.","witness"],
+["suspect","подозреваемый","a person the police think did the crime","The police have three suspects.","suspect"],
+["alibi","алиби","proof that you were in another place","My alibi? I was at the pub all night.","alibi"],
+["evidence","улики, доказательства","things that show what really happened","The police found evidence in the snow.","evidence",1],
+["security","охрана, безопасность","people and things that protect a place","Security at the bank is very strong now.","security",1],
+["shift","смена","the time when a person works","The night shift starts at 10.45.","shift"],
+["route","маршрут","the way you go from one place to another","The carriage will take a new route.","route",1],
+["schedule","расписание, график","a plan of times for doing things","The guards have a new schedule.","schedule",1],
+["occur","происходить, случаться","to happen","The break-in occurred at midnight.","occur",1],
+["approximately","примерно","about, not exactly","Approximately twenty people were watching.","approximately",1]
+];
+const PHRASES=[["on duty","на дежурстве, на посту"],["break into","вломиться, взломать"],["get away","сбежать, скрыться"]];
+const SLANG2=[
+{q:"Two guards were ___ when the thief came.",o:["on duty","break into","get away"],a:"on duty",ex:"be on duty — быть на посту."},
+{q:"Somebody tried to ___ the bank last night.",o:["break into","get away","on duty"],a:"break into",ex:"break into a building — вломиться."},
+{q:"The thief jumped into a carriage and managed to ___.",o:["get away","break into","on duty"],a:"get away",ex:"get away — скрыться."},
+{q:"The robbery ___ at approximately midnight.",o:["occurred","occurs","occurring"],a:"occurred",ex:"Это было вчера → Past Simple: occurred (двойная r!)."},
+{q:"I didn't do it! I have an ___: I was at home.",o:["alibi","evidence","witness"],a:"alibi",ex:"alibi — доказательство, что ты был в другом месте."},
+{q:"The police haven't found any ___ yet.",o:["evidence","suspect","route"],a:"evidence",ex:"evidence — неисчисляемое: any evidence, без -s."}
+];
+const GRAM=[
+{q:"At midnight the guard ___ in his chair.",o:["was sleeping","slept","sleeped"],a:"was sleeping",ex:"At midnight — действие было в процессе в тот момент → was / were + -ing."},
+{q:"The window ___ at 12:05.",o:["broke","was breaking","breaked"],a:"broke",ex:"Короткое действие в прошлом → Past Simple. break — broke (неправильный)."},
+{q:"The guard was sleeping when the window ___.",o:["broke","was breaking"],a:"broke",ex:"Длинное (was sleeping) + короткое, которое его прервало (when + Past Simple)."},
+{q:"While the guards ___ tea, the thief came in.",o:["were drinking","drank","was drinking"],a:"were drinking",ex:"While + длинное действие → Past Continuous. guards → were."},
+{q:"I ___ the thief. It was too dark.",o:["didn't see","didn't saw","wasn't see"],a:"didn't see",ex:"После didn't — первая форма: didn't see."},
+{q:"What ___ you ___ at 11 pm last night?",o:["were … doing","did … doing","was … do"],a:"were … doing",ex:"at 11 pm last night → что ты делал в тот момент: What were you doing?"},
+{q:"Barnaby ___ a passport when the police knocked.",o:["was making","made","was doing"],a:"was making",ex:"Длинное действие прервали (when the police knocked). И не забудь: make a passport."},
+{q:"Finch ___ work for the police, but now he hates them.",o:["used to","was used to","uses to"],a:"used to",ex:"Раньше было, теперь нет → used to + глагол."},
+{q:"___ you use to live in London?",o:["Did","Were","Do"],a:"Did",ex:"Вопрос: Did you use to …? (после did — use, без d)."},
+{q:"We ___ to the bank three days ago.",o:["went","were going","goed"],a:"went",ex:"ago → Past Simple. go — went."},
+{q:"It ___ heavily when the carriage arrived.",o:["was snowing","snowed","were snowing"],a:"was snowing",ex:"Фон (шёл снег) + короткое событие (arrived). it → was."},
+{q:"Two guards were on duty. One ___ a newspaper and the other was sleeping.",o:["was reading","read","were reading"],a:"was reading",ex:"Два действия шли одновременно → оба в Past Continuous. One → was."}
+];
+const STATEMENT=[
+["At eleven o'clock last night I ___ in my little room.","sit",["was sitting"]],
+["Captain Rook and another guard ___ cards in the hall.","play",["were playing"]],
+["Suddenly I ___ a loud noise.","hear",["heard"]],
+["While I ___ to the side window, the lamps went out.","run",["was running"]],
+["I ___ the thief's face.","not / see",["didn't see","did not see"]],
+["He ___ a long black coat and a tall hat.","wear",["was wearing","wore"]],
+["He ___ into a carriage and got away.","jump",["jumped"]],
+["I ___ at the docks before this job, but I never saw anything like this.","use to / work",["used to work"]]
+];
+const NEWS={title:"Night of Shadows at Grimwald's",paras:[
+"At approximately midnight on Monday, an unknown person broke into Grimwald's Magical Bank on Threadneedle Lane. According to the police, the thief entered through a side window while two guards were playing cards in the main hall. A third guard, Mr Toby Grubb, heard the noise and ran to the window, but the intruder escaped in a carriage.",
+"Nothing was taken from the vault. However, experts believe the thief was testing the bank's security. The bank's manager, Mr Oswald Pike, said that the bank used to have only three night guards, but from this week there will be five. He also confirmed that the bank's most famous object, the Crown of Echoes, is completely safe.",
+"Detective Inspector Hale, who is leading the investigation, told reporters that the police have several suspects. \"Footprints in the snow are our best evidence,\" he said. The inspector did not say how many suspects there are.",
+"This is the second attempt on a London bank this winter. In November, thieves broke into the Fenwick Savings House and stole over two thousand pounds."],
+tf:[["The break-in happened around midnight.","TRUE","«At approximately midnight» = around midnight. Синонимы — главный трюк IELTS."],
+["The thief came in through the main door.","FALSE","В тексте: through a side window. Текст говорит противоположное → FALSE."],
+["Mr Grubb saw the thief's face.","NOT GIVEN","Он подбежал к окну, но видел ли лицо — в статье не сказано."],
+["The thief took something from the vault.","FALSE","Nothing was taken from the vault."],
+["The bank will have more night guards than before.","TRUE","Было 3, теперь будет 5."],
+["Inspector Hale thinks the footprints are important.","TRUE","«our best evidence» = очень важны."],
+["The police have arrested a suspect.","NOT GIVEN","Есть подозреваемые, но про арест ни слова. Не додумывай!"],
+["The thieves at Fenwick Savings House stole more than £2,000.","TRUE","over two thousand pounds = more than £2,000."]]};
+const ROUTES={
+roof:{name:"The rooftop",img:"rooftop",audio:"radio_roof",title:"NEW NIGHT GUARD · BOOKING",who:"Captain Rook calls a security agency",
+ gear:"Guard password: silver raven",
+ rows:[["Guard's name: Edgar","",["tannick"]],["Age:","",["34","thirty-four","thirty four"]],["Starts work on:","December",["28","28th","twenty-eighth","twenty eighth"]],["Night shift starts at:","pm",["10.45","10:45","1045","10 45"]],["Comes in through the","door",["kitchen"]],["Password: silver","",["raven"]],["Pay: £","a week",["340"]],["Agency phone number:","",["02079460318"],true]],
+ script:"MOIRA: Sentinel Security, Moira speaking. How can I help?\nROOK: Evening. This is Captain Rook from Grimwald's Bank. After last night, I need a new night guard. Quickly.\nMOIRA: Of course, Captain. I have a good man for you. His name is Edgar Tannick.\nROOK: Tannick? How do you spell that?\nMOIRA: T-A-double N-I-C-K. Tannick.\nROOK: And how old is he? I don't want an old man. The last guard was sleeping when the thieves came in.\nMOIRA: Oh, he isn't old. People think he's about forty, but actually he's thirty-four.\nROOK: Good. Can he start on the twenty-seventh?\nMOIRA: I'm afraid not. He's working at a hotel until then. He can start on the twenty-eighth of December.\nROOK: Fine. The night shift used to start at eleven, but now it starts at a quarter to eleven. Ten forty-five, sharp.\nMOIRA: Ten forty-five. And which door does he use? The main door?\nROOK: No, never the main door. He comes in through the kitchen door, at the back of the building.\nMOIRA: The kitchen door. And what's the password?\nROOK: Silver raven. Raven is spelt R-A-V-E-N. We changed it this morning.\nMOIRA: Silver raven. And is the pay still three hundred pounds a week?\nROOK: No. After last night, we pay more. Three hundred and forty pounds a week.\nMOIRA: Lovely. If you have any problems, call me on 020 7946 0318.\nROOK: Got it. Thank you, Moira.",
+ traps:"Ловушки: «about forty, but actually thirty-four», «the twenty-seventh? — not», «used to start at eleven, but now…», «three hundred? — no, three hundred and forty»."},
+sewer:{name:"The sewers",img:"sewer",audio:"pipes_sewer",title:"CROWN TRANSFER · BOOKING",who:"Mr Pike, the bank manager, books a carriage",
+ gear:"The Crown transfer plan",
+ rows:[["Carriage company:","Carriages",["wexley"]],["Date:","December",["31","31st","thirty-first","thirty first"]],["Leaves the bank at:","am",["6.15","6:15","615","6 15"]],["Number of guards:","",["12","twelve"]],["Colour of the carriage:","",["green"]],["Route: over","Bridge",["hollow"]],["Destination: the","Museum",["royal"]],["Manager's phone number:","",["02079460752"],true]],
+ script:"CLARA: Wexley Carriages, good evening. Clara speaking.\nPIKE: Good evening. My name is Oswald Pike. I'm the manager of Grimwald's Bank. I need to book a carriage, and it's very secret.\nCLARA: Of course, Mr Pike. Just to check, this is Wexley Carriages. That's W-E-X-L-E-Y. Is that the company you wanted?\nPIKE: Yes, it is. Last night, while our guards were drinking tea, somebody broke into the bank. So we're moving something very valuable.\nCLARA: I understand. What date do you need the carriage?\nPIKE: We wanted the thirtieth, but the roads are closed that day. So, the thirty-first of December.\nCLARA: The thirty-first. And what time will you leave the bank?\nPIKE: Not at six. Everybody expects six. We'll leave at six fifteen in the morning.\nCLARA: Six fifteen. How many guards will travel with you?\nPIKE: Usually we take eight, but this time we'll take twelve.\nCLARA: Twelve guards. We normally send a black carriage for the bank.\nPIKE: No, black is too easy to see. Send the green one, please.\nCLARA: Green. And which way will you go?\nPIKE: Not over the main bridge. We'll go over Hollow Bridge. H-O-double L-O-W.\nCLARA: And where are you taking it?\nPIKE: To the Royal Museum. They have a much stronger vault.\nCLARA: Lovely. Could I have a phone number, please?\nPIKE: Yes, it's 020 7946 0752.",
+ traps:"Ловушки: «the thirtieth — but… the thirty-first», «not at six… six fifteen», «usually eight, but this time twelve», «black? — no, green»."}
+};
+const TALK=[
+{who:"Where were you at midnight last night?",o:["I was sitting in the pub with my friends.","I am sitting in the pub with my friends.","I was sit in the pub with my friends."],a:"I was sitting in the pub with my friends."},
+{who:"And what were your friends doing?",o:["They were playing cards.","They was playing cards.","They were play cards."],a:"They were playing cards."},
+{who:"Did you see anything strange?",o:["No, I didn't see anything.","No, I didn't saw anything.","No, I wasn't see anything."],a:"No, I didn't see anything."},
+{who:"A witness saw you near the bank at eleven.",o:["That's impossible. At eleven I was walking home.","That's impossible. At eleven I were walking home.","That's impossible. At eleven I am walking home."],a:"That's impossible. At eleven I was walking home."},
+{who:"Do you know Barnaby Vane?",o:["I used to buy maps from him, but not any more.","I was used to buy maps from him, but not any more.","I use to bought maps from him, but not any more."],a:"I used to buy maps from him, but not any more."},
+{who:"Can you do me a favour and stay in London this week?",o:["Of course. I'll do you a favour, Inspector.","Of course. I'll make you a favour, Inspector.","Of course. I doing you a favour, Inspector."],a:"Of course. I'll do you a favour, Inspector."}
+];
+const SPEAK=[
+"Let's talk about your hometown. Where are you from, and what do you like about it?",
+"What did you use to do in your free time when you were a child?",
+"What were you doing at this time yesterday?",
+"Do you prefer to spend your evenings at home or outside? Why?",
+"Tell me about the last time you went out with friends. What did you do?",
+"Do you think your town is a safe place? Why or why not?"
+];
+const BONUS=[
+["The thief were wearing a black coat.","were","was"],["The guards was playing cards.","was","were"],["Mr Grubb runned to the window.","runned","ran"],
+["Nobody seen the thief's face.","seen","saw"],["The bank use to have three guards.","use","used"],["The thief maked a big mistake.","maked","made"],
+["We didn't found any evidence.","found","find"],["The thief get away in a carriage.","get","got"]];
+const norm=s=>String(s).toLowerCase().replace(/[’`]/g,"'").replace(/\s+/g,' ').trim();
+
+/* ---------- stages ---------- */
+const R=()=>ROUTES[S.route||'roof'];
+const hale=(f,text)=>`<div class="voice"><img class="av" src="img/hale.jpg" alt="Inspector Hale"><button class="ghost" data-vo="${f}">▶ Play</button><div><b>Inspector Hale:</b> ${text}</div></div>`;
+const STAGES=[
+{id:'start',t:'Start',min:0,html:()=>`<section class="scene" style="background-image:url(img/crime.jpg)"><div class="wrap">
+  <p class="kicker">Chapter 2 of 7 · The Break-in · Tuesday, the twenty-second of December</p><h1>The Magic Heist</h1>
+  <p style="max-width:60ch;font-size:19px">Somebody got to Grimwald's Bank before you. Now the city is full of police, and the bank is changing everything.</p>
+  <p class="ru">Глава 2. Прогресс из Главы 1 уже загружен. Если есть новый код сохранения — вставь его ниже.</p>
+  <div class="panel" style="max-width:760px;margin-top:14px"><div class="row"><b>${esc(S.name)}</b><span>· ${rankOf(S.rep)} · Rep ${S.rep} · £${S.cash} · Crew: ${esc(S.crew.join(', ')||'—')}</span></div>
+   <p class="ru" style="margin:8px 0 4px">Gear: ${esc(S.gear.join(', ')||'—')}</p>
+   <details style="margin-top:8px"><summary>Load another save code</summary><textarea class="code" id="sc" placeholder="Paste SAVE CODE here"></textarea><div class="row" style="margin-top:8px"><button class="ghost" id="ld">Load</button><span id="ldm" class="ru"></span></div></details></div>
+  <div class="row" style="margin-top:18px"><button id="go">Enter the pub</button></div></div></section>`,
+ bind(){$('go').onclick=()=>{ac();go(1)};$('ld').onclick=()=>{try{loadCode($('sc').value);go(0);toast('Save loaded')}catch(e){$('ldm').textContent='Code not recognised. Copy the whole line after SAVE CODE.'}}}},
+
+{id:'homework',t:'1 · Homework check',min:7,html:()=>`<section class="stage"><div class="wrap">
+  <div class="duo"><div><p class="kicker">Homework · 7 min</p><h2>Show me your homework, Boss</h2>
+  ${say('n1','Finch','"Evening, Boss. Before we talk business, show me your homework. A boss who doesn\'t do his homework… gets caught."')}
+  <p class="ru">Учитель отмечает домашку из Главы 1. Потом 6 вопросов «Old debts» — ошибки, которые ты сделал в прошлый раз.</p>
+  <div class="hw" id="hwp">
+   <div class="it" data-k="all"><b>All 7 missions done?</b><p class="ru" style="margin:2px 0 8px">Все 7 миссий: +10 Rep и снаряжение. Не сделано: −20 Rep.</p><div class="row"><button class="ghost" data-v="yes">Yes, all 7</button><button class="ghost" data-v="part">Some missing</button><button class="ghost" data-v="no">Not done</button></div></div>
+   <div class="it" data-k="mist"><b>Mistakes in Missions 1–6</b><p class="ru" style="margin:2px 0 8px">Меньше 3 ошибок: +£100 на подкуп.</p><div class="row"><button class="ghost" data-v="low">0–2</button><button class="ghost" data-v="mid">3–6</button><button class="ghost" data-v="high">7+</button></div></div>
+   <div class="it" data-k="rep7"><b>Mission 7 · report about your crew</b><p class="ru" style="margin:2px 0 8px">Failed −15 · Good +5 · Excellent +10</p><div class="row"><button class="ghost" data-v="fail">Failed</button><button class="ghost" data-v="good">Good</button><button class="ghost" data-v="exc">Excellent</button></div></div>
+  </div>
+  <h3 style="margin-top:28px">Old debts</h3><p class="ru">Правильно: +5 Rep. Ошибка: −10 Rep.</p>
+  <div id="box"></div></div><img src="img/finch.jpg" alt="Finch, the informant"></div></div></section>`,
+ enter:()=>voice('n1'),
+ bind(){const PTS={all:{yes:10,part:0,no:-20},mist:{low:0,mid:0,high:0},rep7:{fail:-15,good:5,exc:10}};const CASH={mist:{low:100,mid:0,high:0}};
+  const paint=()=>document.querySelectorAll('#hwp .it').forEach(it=>{const v=S.hw[it.dataset.k];it.classList.toggle('done',!!v);it.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v))});paint();
+  $('hwp').onclick=e=>{const b=e.target.closest('button');if(!b)return;const k=b.closest('.it').dataset.k,v=b.dataset.v,old=S.hw[k];if(old===v)return;
+   if(old){if(PTS[k][old])rep(-PTS[k][old],'re-mark');if(CASH[k]?.[old])cash(-CASH[k][old])}
+   S.hw[k]=v;if(PTS[k][v])rep(PTS[k][v],'homework');if(CASH[k]?.[v])cash(CASH[k][v]);if(k==='all'&&v==='yes')gear('Invisibility cloak');save();paint()};
+  mc($('box'),DEBTS,{tag:'Old debts',right:()=>rep(5),wrong:()=>rep(-10),done:sc=>{S.res.debts=sc;$('box').innerHTML=`<div class="q"><h3>${sc}/6</h3><p>${sc>=5?'Finch: "Debts paid. Good."':'Finch: "Some debts are still open, Boss. Watch them."'}</p><div class="next"><button data-go="2">Next: the news</button></div></div>`}})}},
+
+{id:'brief',t:'2 · Bad news',min:2,html:()=>`<section class="scene" style="background-image:url(img/crime.jpg)"><div class="wrap">
+  <p class="kicker">Briefing · 2 min</p><h2>Somebody got there first</h2>
+  ${say('n2','Finch','"Bad news, Boss. Last night somebody broke into Grimwald\'s Bank. They didn\'t take the Crown… but now the bank is changing everything. New guards, new times, a new route. And Inspector Hale is asking questions all over the city."')}
+  <p class="ru">Цель главы: узнать, что случилось прошлой ночью, подслушать новые планы банка и пережить допрос у инспектора.</p>
+  <div class="next"><button data-go="3">Next: police words</button></div></div></section>`,enter:()=>voice('n2')},
+
+{id:'words',t:'3 · Police words',min:5,html:()=>`<section class="stage"><div class="wrap">
+  <p class="kicker">New words · 5 min</p><h2>Talk like the police</h2>
+  ${say('n3','Finch','"Tonight you need police words, Boss. If you can\'t talk like the police, you can\'t lie to the police."')}
+  <p class="ru">Нажми на карточку — увидишь перевод и пример. ▶ — послушать. Значок <b>IELTS</b> — слово из Academic Word List, оно часто встречается на экзамене.</p>
+  <div class="cards">${WORDS.map((w,i)=>`<div class="wc" data-i="${i}"><button class="pl" data-say="w_${w[4]}" aria-label="Listen to ${esc(w[0])}">▶</button><span class="w">${esc(w[0])}</span>${w[5]?'<span class="d" style="color:#7a1f14;font-weight:800">IELTS</span>':''}<span class="d">${esc(w[2])}</span><span class="r">${esc(w[1])}</span><span class="e">${esc(w[3])}</span></div>`).join('')}</div>
+  <h3 style="margin-top:30px">Phrases</h3>
+  <div class="cards">${PHRASES.map(p=>`<div class="wc open" style="min-height:0"><button class="pl" data-say="w_${p[0].replace(/ /g,'_')}">▶</button><span class="w" style="font-size:21px">${p[0]}</span><span class="r">${p[1]}</span></div>`).join('')}</div>
+  <div class="next"><button data-go="4">Next: test the words</button></div></div></section>`,
+ enter:()=>voice('n3'),
+ bind(){document.querySelectorAll('.wc[data-i]').forEach(c=>c.onclick=e=>{if(e.target.closest('.pl'))return;c.classList.toggle('open');sClick()})}},
+
+{id:'words2',t:'4 · Words check',min:4,html:()=>`<section class="stage"><div class="wrap">
+  <p class="kicker">Practice · 4 min</p><h2>Prove you know the words</h2>
+  <p class="ru">Часть 1. Нажми на описание, потом на слово. Правильно: +3 Rep, ошибка: −8.</p>
+  <div class="pairs"><div class="col" id="defs"></div><div class="col" id="wds"></div></div>
+  <h3 style="margin-top:30px">Part 2 · Fill the gap</h3><p class="ru">+3 Rep за правильный, −8 за ошибку.</p>
+  <div id="box"></div></div></section>`,
+ bind(){const d=shuf(WORDS.map((w,i)=>[w[2],i])),ws=shuf(WORDS.map((w,i)=>[w[0],i]));let sel=null;
+  $('defs').innerHTML=d.map(x=>`<button data-d="${x[1]}">${esc(x[0])}</button>`).join('');
+  $('wds').innerHTML=ws.map(x=>`<button data-w="${x[1]}">${esc(x[0])}</button>`).join('');
+  $('defs').onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;document.querySelectorAll('#defs .sel').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');sel=b;sClick()};
+  $('wds').onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled||!sel)return;
+   if(b.dataset.w===sel.dataset.d){[b,sel].forEach(x=>{x.classList.remove('sel');x.classList.add('done');x.disabled=true});sel=null;sGood();rep(3)}
+   else{b.classList.add('err');setTimeout(()=>b.classList.remove('err'),600);sBad();rep(-8);logMiss('Words',WORDS[sel.dataset.d][2],WORDS[b.dataset.w][0],WORDS[sel.dataset.d][0])}};
+  mc($('box'),SLANG2,{tag:'Words',right:()=>rep(3),wrong:()=>rep(-8),done:sc=>{S.res.words=sc;$('box').innerHTML=`<div class="q"><h3>${sc}/6</h3><div class="next"><button data-go="5">Next: Finch's lesson</button></div></div>`}})}},
+
+{id:'rules',t:"5 · Finch's lesson",min:6,html:()=>`<section class="stage"><div class="wrap">
+  <p class="kicker">Grammar · 6 min</p><h2>How to tell a story</h2>
+  ${say('n4','Finch','"Here\'s how you tell a story, Boss. One long action in the background… and one short action that cuts in. The guard was sleeping when the window broke. Remember it. Inspector Hale will ask."')}
+  <div class="tabs" id="tb">${['Past Simple','Past Continuous','When / While','used to'].map((t,i)=>`<button data-t="${i}" aria-current="${i===0}">${t}</button>`).join('')}</div>
+  <div id="rp"></div>
+  <div class="next"><button data-go="6">Next: practice</button></div></div></section>`,
+ enter:()=>voice('n4'),
+ bind(){const P=[
+  `<div class="rules"><div class="rule"><h3>Past Simple — что случилось</h3><p>Законченное действие в прошлом: <b>произошло и всё</b>.</p><div class="f">worked · opened · jumped<br>broke · saw · ran · took · went · came</div><p>Отрицание: <b>didn't</b> + 1-я форма. Вопрос: <b>Did</b> … + 1-я форма?</p><p>❌ <s>didn't saw</s> → ✅ didn't <b>see</b></p></div>
+   <div class="rule"><h3>Examples</h3><div class="ex2">Somebody <b>broke</b> into the bank.</div><div class="ex2">The thief <b>didn't take</b> the Crown.</div><div class="ex2"><b>Did</b> you <b>see</b> his face?</div><p>Слова-подсказки:</p><div class="mk"><span>yesterday</span><span>last night</span><span>two days ago</span><span>in 2025</span><span>then</span><span>suddenly</span></div></div></div>`,
+  `<div class="rules"><div class="rule"><h3>Past Continuous — что происходило</h3><p>Действие было <b>в процессе</b> в какой-то момент прошлого. Это «фон» истории.</p><div class="f">I / he / she / it <b style="color:var(--brass)">was</b> work<b style="color:var(--brass)">ing</b><br>you / we / they <b style="color:var(--brass)">were</b> work<b style="color:var(--brass)">ing</b></div><p>Отрицание: <b>wasn't / weren't</b> + -ing.</p></div>
+   <div class="rule"><h3>Examples</h3><div class="ex2">At midnight the guard <b>was sleeping</b>.</div><div class="ex2">The guards <b>were playing</b> cards.</div><div class="ex2">What <b>were</b> you <b>doing</b> at 11 pm?</div><p>Слова-подсказки:</p><div class="mk"><span>at midnight</span><span>at 11 pm last night</span><span>at that moment</span><span>while</span><span>all evening</span></div></div></div>`,
+  `<div class="rules"><div class="rule"><h3>Длинное + короткое</h3><p>Длинное действие (фон) — <b>Past Continuous</b>. Короткое, которое его прервало — <b>Past Simple</b>.</p><div class="ex2">The guard <b>was sleeping</b> <b style="color:var(--brass)">when</b> the window <b>broke</b>.</div><div class="ex2"><b style="color:var(--brass)">While</b> the guards <b>were drinking</b> tea, the thief <b>came</b> in.</div><p><b>when</b> + короткое · <b>while</b> + длинное</p></div>
+   <div class="rule"><h3>Два длинных одновременно</h3><p>Оба в Past Continuous:</p><div class="ex2">While I <b>was watching</b> the door, Barnaby <b>was talking</b> to the guard.</div><h3 style="margin-top:14px">Цепочка событий</h3><p>Одно за другим — всё в Past Simple:</p><div class="ex2">He <b>jumped</b> into a carriage and <b>got</b> away.</div></div></div>`,
+  `<div class="rules"><div class="rule"><h3>used to — раньше было, теперь нет</h3><div class="f">used to + глагол</div><div class="ex2">Finch <b>used to work</b> for the police.</div><div class="ex2">The bank <b>used to have</b> three guards. Now it has five.</div><p>Отрицание и вопрос: <b>didn't use to</b> / <b>Did</b> you <b>use to</b> …? (без d!)</p></div>
+   <div class="rule"><h3>Ловушка: was used to</h3><p><b>be used to</b> = привык к чему-то. Это другое!</p><div class="ex2">❌ When I was a kid, I <s>was used to</s> climb trees.</div><div class="ex2">✅ When I was a kid, I <b>used to</b> climb trees.</div><p class="ru">IELTS Speaking Part 1 часто спрашивает про детство: «What did you use to do…?» — отвечай с used to.</p></div></div>`];
+  const show=i=>{$('rp').innerHTML=P[i];document.querySelectorAll('#tb button').forEach(b=>b.setAttribute('aria-current',b.dataset.t==i));sClick()};
+  $('tb').onclick=e=>{const b=e.target.closest('button');if(b)show(+b.dataset.t)};$('rp').innerHTML=P[0]}},
+
+{id:'gram',t:'6 · Practice',min:5,html:()=>`<section class="stage"><div class="wrap">
+  <p class="kicker">Practice · 5 min</p><h2>What happened last night?</h2>
+  <p class="ru">12 предложений. Правильно: +5 Rep. Ошибка: −10 Rep. Читай объяснение после каждого ответа.</p>
+  <div id="box"></div></div></section>`,
+ bind(){mc($('box'),GRAM,{tag:'Grammar',right:()=>rep(5),wrong:()=>rep(-10),done:sc=>{S.res.gram=sc;$('box').innerHTML=`<div class="q"><h3>${sc}/12</h3><p>${sc>=9?'Finch: "You tell a story like a real crook, Boss."':'Finch: "Read the rules again, Boss. Hale will catch every mistake."'}</p><div class="next"><button data-go="7">Next: the witness statement</button></div></div>`}})}},
+
+{id:'statement',t:'7 · Witness statement',min:4,html:()=>`<section class="stage"><div class="wrap">
+  <p class="kicker">Stolen from the police · 4 min</p><h2>The night guard's statement</h2>
+  <p class="ru">Barnaby украл показания охранника Тоби Граббa. Впиши глагол в правильной форме: Past Simple или Past Continuous. Правильно: +5 Rep. Ошибка: −10 Rep и ещё одна попытка.</p>
+  <div class="spy"><div class="paper"><h3>STATEMENT · Mr Toby Grubb, night guard</h3><p>Monday night, Grimwald's Magical Bank.</p><p class="ru" style="color:#5a4a33">Signed in the presence of D.I. Hale</p></div><div class="gaps">${STATEMENT.map((g,i)=>`<div class="g" data-i="${i}"><span>${esc(g[0]).replace('___',`<input aria-label="gap ${i+1}" autocomplete="off" spellcheck="false">`)}</span><small>(${esc(g[1])})</small></div>`).join('')}
+  <button id="chk">Check</button></div></div>
+  <div class="next"><button data-go="8">Next: the newspaper</button></div></div></section>`,
+ bind(){$('chk').onclick=()=>{document.querySelectorAll('.gaps .g').forEach(g=>{if(g.classList.contains('y'))return;const inp=g.querySelector('input'),v=norm(inp.value);if(!v)return;const it=STATEMENT[g.dataset.i];
+   if(it[2].includes(v)){g.classList.remove('n');g.classList.add('y');inp.disabled=true;sGood();rep(5);S.res.stmt=(S.res.stmt||0)+(g.dataset.t?0:1);save()}
+   else{g.classList.add('n');sBad();rep(-10);logMiss('Statement',it[0],inp.value,it[2][0]);if(g.dataset.t){inp.value=it[2][0];inp.disabled=true;g.classList.add('y')}g.dataset.t=1}})}}},
+
+{id:'news',t:'8 · The newspaper',min:5,html:()=>`<section class="stage"><div class="wrap">
+  <p class="kicker">IELTS Reading · True / False / Not Given · 5 min</p><h2>What does the city know?</h2>
+  <p class="ru"><b>TRUE</b> — текст говорит то же самое (часто другими словами). <b>FALSE</b> — текст говорит противоположное. <b>NOT GIVEN</b> — в тексте об этом нет информации. Не додумывай! Правильно: +5, ошибка: −10.</p>
+  <div class="rules" style="align-items:start"><div class="news"><div class="mast">The London Evening Gazette</div><div class="date">TUESDAY · ONE PENNY</div><h3>${esc(NEWS.title)}</h3>${NEWS.paras.map(p=>`<p>${esc(p)}</p>`).join('')}</div>
+  <div class="tf">${NEWS.tf.map((s,i)=>`<div class="s" data-i="${i}"><p>${i+1}. ${esc(s[0])}</p><div class="row">${['TRUE','FALSE','NOT GIVEN'].map(x=>`<button data-v="${x}">${x}</button>`).join('')}</div><div class="ex" style="margin-top:8px"></div></div>`).join('')}</div></div>
+  <div class="next"><button data-go="9">Next: where to listen</button></div></div></section>`,
+ bind(){document.querySelectorAll('.tf .s').forEach(s=>s.onclick=e=>{const b=e.target.closest('button');if(!b||s.dataset.f)return;s.dataset.f=1;const t=NEWS.tf[s.dataset.i],a=t[1],ok=b.dataset.v===a;
+  s.classList.add(ok?'y':'n');s.querySelectorAll('button').forEach(x=>{x.disabled=true;if(x.dataset.v===a)x.style.borderColor='var(--ok)'});const ex=s.querySelector('.ex');ex.textContent=t[2];ex.classList.add('on');
+  if(ok){sGood();rep(5);S.res.read=(S.res.read||0)+1;save()}else{sBad();rep(-10);logMiss('Reading',t[0],b.dataset.v,a)}})}},
+
+{id:'fork',t:'9 · The choice',min:1,html:()=>`<section class="stage"><div class="wrap">
+  <p class="kicker">Your choice</p><h2>Where do you listen tonight?</h2>
+  ${say('n5','Finch','"Two ways to listen to the bank tonight. From the roof of the old hat shop, you can hear the guards\' radio. Or from the sewers under the bank, you can hear the manager\'s office through the old pipes. Choose."')}
+  <div class="fork"><button class="door" data-r="roof"><img src="img/rooftop.jpg" alt="Rooftop opposite the bank"><div><h3>The rooftop · the guards' radio</h3><p>Learn about the new night guard.</p><p class="ru">Узнаешь про нового охранника: смену, вход, пароль.</p></div></button>
+  <button class="door" data-r="sewer"><img src="img/sewer.jpg" alt="Sewer under the bank"><div><h3>The sewers · the manager's office</h3><p>Learn how the bank is moving the Crown.</p><p class="ru">Узнаешь, когда и как банк перевезёт Корону.</p></div></button></div>
+  ${S.route?`<p class="ru" style="margin-top:14px">Выбрано: ${esc(ROUTES[S.route].name)}. Можно выбрать заново.</p>`:''}</div></section>`,
+ enter:()=>voice('n5'),
+ bind(){document.querySelectorAll('.door').forEach(b=>b.onclick=()=>{S.route=b.dataset.r;save();sClick();go(10)})}},
+
+{id:'listen',t:'10 · The radio',min:9,html:()=>{const r=R();return `<section class="scene" style="background-image:url(img/${r.img}.jpg);min-height:0"><div class="wrap">
+  <p class="kicker">IELTS Listening · Part 1 · 9 min</p><h2>${esc(r.who)}</h2>
+  ${say('n6','Finch','"Quiet now. Take a pencil. Write down every name and every number. One wrong letter… and the plan is dead."')}</div></section>
+  <section class="stage" style="padding-top:10px"><div class="wrap">
+  <p class="ru">Как на экзамене: сначала 30 секунд читай форму и думай, что там может быть (имя? число? дата?). Пиши <b>ONE WORD AND/OR A NUMBER</b>. Ошибка в букве = ошибка. На экзамене слушают <b>один раз</b>, здесь можно 2. Правильно: +6 Rep, ошибка: −10.</p>
+  <div class="tape"><button id="play">▶ Play</button><span class="bar"><i id="pbar"></i></span><span id="left" class="ru"></span></div>
+  <div class="form"><h3>${esc(r.title)}</h3><p style="margin:0 0 8px;font-size:15px">Write ONE WORD AND/OR A NUMBER for each answer.</p>
+  ${r.rows.map((x,i)=>`<div class="fr" data-i="${i}"><b>${i+1}</b><span>${esc(x[0])}</span><input aria-label="answer ${i+1}" autocomplete="off" spellcheck="false" value="${esc((S.res.form||{})[i]||'')}"><span>${esc(x[1])}</span><span class="ans"></span></div>`).join('')}</div>
+  <div class="row" style="margin-top:14px"><button id="chk">Check answers</button><span id="lres" class="ru"></span></div>
+  <details style="margin-top:14px" id="trd" hidden><summary>Transcript</summary><p style="white-space:pre-wrap">${esc(r.script)}</p><p class="ru">${esc(r.traps)}</p></details>
+  <div class="next"><button data-go="11">Next: Inspector Hale</button></div></div></section>`},
+ enter:()=>voice('n6'),
+ bind(){const r=R();let plays=S.res.plays2||0;const au=new Audio('audio/'+r.audio+'.mp3');
+  const left=()=>{$('left').textContent=plays>=2?'No plays left':(2-plays)+' play'+(2-plays>1?'s':'')+' left';$('play').disabled=plays>=2};left();
+  au.ontimeupdate=()=>{$('pbar').style.width=(au.duration?au.currentTime/au.duration*100:0)+'%'};au.onended=()=>left();
+  $('play').onclick=()=>{if(plays>=2||!au.paused)return;VO.pause();au.currentTime=0;au.play().then(()=>{plays++;S.res.plays2=plays;save();$('play').disabled=true;$('left').textContent='Playing…'}).catch(()=>{$('left').textContent='Turn the sound on and try again'})};
+  document.querySelectorAll('.fr input').forEach((inp,i)=>inp.oninput=()=>{S.res.form=S.res.form||{};S.res.form[i]=inp.value;save()});
+  const done=()=>{$('chk').disabled=true;$('trd').hidden=false};if(S.res.listenDone)done();
+  $('chk').onclick=()=>{if(S.res.listenDone)return;let sc=0;au.pause();
+   document.querySelectorAll('.fr').forEach(f=>{const i=+f.dataset.i,row=r.rows[i],inp=f.querySelector('input');let v=norm(inp.value);if(row[3])v=v.replace(/\D/g,'');else v=v.replace(/^the /,'');
+    const ok=row[2].includes(v);f.classList.add(ok?'y':'n');inp.disabled=true;if(!ok){f.querySelector('.ans').textContent='→ '+row[2][0];logMiss('Listening',row[0]+' … '+row[1],inp.value||'(empty)',row[2][0])}else sc++});
+   S.res.listen=sc;S.res.listenDone=true;save();rep(sc*6-(8-sc)*10,'listening');if(sc>=6){gear(r.gear);cash(100)}
+   $('lres').textContent=sc+'/8'+(sc>=6?' · you get: '+r.gear+' and £100':'');(sc>=6?sGood:sBad)();done()}}},
+
+{id:'hale',t:'11 · Inspector Hale',min:10,html:()=>`<section class="scene" style="background-image:url(img/room.jpg);min-height:0"><div class="wrap">
+  <p class="kicker">Showdown · 10 min</p><h2>A knock at the door</h2>
+  ${hale('hale1','"Good evening. Detective Inspector Hale. Sit down. Somebody broke into Grimwald\'s Bank last night, and your name came up. So. Let\'s talk about last night."')}
+  </div></section><section class="stage" style="padding-top:10px"><div class="wrap">
+  <h3>Round 1 · Your alibi</h3>
+  <p class="ru">Хейл задаёт вопрос — выбери правильный ответ. Правильно: +10. Каждая ошибка — удар и −15. <b>3 удара — Хейл тебе не верит</b>: начнёшь раунд заново, потеряешь заработанное в нём и ещё −20. За £100 Finch уберёт один неправильный вариант.</p>
+  <div class="row" style="margin:8px 0 14px"><b>Strikes</b><span class="strikes" id="stk"><i></i><i></i><i></i></span></div>
+  <div id="tbox"></div>
+  <div id="r2" hidden><h3 style="margin-top:30px">Round 2 · IELTS Speaking Part 1</h3>
+  ${hale('hale2','"Now, some simple questions. Answer properly, please. Full answers. I like people who talk."')}
+  <p class="ru">Отвечай вслух, 2–3 предложения: <b>ответ + причина + пример</b>. Отвечай в том же времени, что и вопрос (did → Past Simple, were you doing → Past Continuous, did you use to → used to). Учитель отмечает каждый ответ: Strong +10 · OK +3 · Weak −10.</p>
+  <div class="speak" id="spk">${SPEAK.map((q,i)=>`<div class="sq" data-i="${i}"><p>${i+1}. ${esc(q)}</p><div class="row"><button class="ghost" data-v="weak">Weak</button><button class="ghost" data-v="ok">OK</button><button class="ghost" data-v="strong">Strong</button></div></div>`).join('')}</div>
+  <div class="next"><button data-go="12">Next: results</button></div></div></div></section>`,
+ enter:()=>voice('hale1'),
+ bind(){const PTS={weak:-10,ok:3,strong:10};
+  const paint=()=>document.querySelectorAll('#spk .sq').forEach(q=>{const v=S.speak[q.dataset.i];q.classList.toggle('done',!!v);q.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v))});
+  $('spk').onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=b.closest('.sq').dataset.i,v=b.dataset.v,old=S.speak[i];if(old===v)return;if(old)rep(-PTS[old],'re-mark');S.speak[i]=v;rep(PTS[v],'speaking');save();paint()};paint();
+  if(S.res.alibi){showR2(true);return}
+  function showR2(already){$('tbox').innerHTML=`<div class="q"><h3 style="color:var(--ok)">Hale closes his notebook.</h3><p>"Hm. Your story is… clean. For now."</p></div>`;$('r2').hidden=false;if(!already)setTimeout(()=>voice('hale2'),600)}
+  function startTalk(){let strikes=0,earned=0;const stk=()=>$('stk').querySelectorAll('i').forEach((x,k)=>x.classList.toggle('x',k<strikes));stk();
+   const fail=()=>{S.sdFails++;rep(-(earned+20),'alibi failed');$('tbox').innerHTML=`<div class="q"><h3 style="color:var(--red)">Hale doesn't believe you.</h3><p>"Let's start again from the beginning, shall we?"</p><p class="ru">Алиби развалилось: −${earned+20} Rep. Попробуй ещё раз.</p><button id="again">Try again</button></div>`;sBad();$('again').onclick=startTalk};
+   mc($('tbox'),TALK,{tag:'Alibi',retry:true,hint:true,av:'hale',right:()=>{rep(10);earned+=10},wrong:()=>{strikes++;stk();rep(-15)},stop:()=>{if(strikes>=3){if(S.perks.includes('fixer')&&!S.usedSecond){S.usedSecond=true;strikes=2;stk();save();toast('Second chance used!');return false}fail();return true}},
+    done:()=>{S.res.alibi=true;save();tone([523,659,784,1046],.14,'triangle',.1);showR2(false)}})}
+  startTalk()}},
+
+{id:'end',t:'12 · Results',min:2,html:()=>`<section class="stage"><div class="wrap">
+  <p class="kicker">End of chapter 2</p><h2>${esc(S.name)} walks out of the police station</h2>
+  ${say('n8','Finch','"You got out of there, Boss. Good. But think about it… How did Hale know your name? Somebody is talking to the police."')}
+  <div class="res"><div>Rank<b>${rankOf(S.rep)}</b></div><div>Legend stars<b>${S.legend?'★'.repeat(Math.min(S.legend,5)):'0'}</b></div><div>Reputation<b>${S.rep}</b></div><div>Cash<b>£${S.cash}</b></div><div>Crew<b style="font-size:24px">${esc(S.crew.join(', ')||'nobody yet')}</b></div></div>
+  <h3>Rank rewards</h3><div class="perks">${PERKS.map(p=>`<div class="${S.perks.includes(p[0])?'on':''}"><b>${S.perks.includes(p[0])?'✓ ':''}${p[1]} · ${RANKS.find(r=>r[1]===p[1])[0]}</b><span>${esc(p[2])}</span><span class="ru">${S.perks.includes(p[0])?(p[0]==='runner'&&S.usedTip?'Использовано в этой главе':'Получено'):'Закрыто'}</span></div>`).join('')}</div>
+  <h3 style="margin-top:24px">Gear</h3><div class="gear">${S.gear.map(g=>`<span>${esc(g)}</span>`).join('')||'<span>none yet</span>'}</div>
+  <h3 style="margin-top:24px">Clue #2</h3><div class="note">A page from Hale's notebook, left on the table:<br><br><b>"Tip-off from F. Meet at Crowe's warehouse, Thursday, 9 pm."</b></div>
+  <p class="ru" style="margin-top:8px">Clue #1 был: «C. knows about the Crown». Кто такой F.? И кто такой C.?</p>
+  <h3 style="margin-top:28px">Home task</h3><div class="panel"><ol style="margin:0;padding-inline-start:1.2em">
+   <li>Learn the 10 police words and 3 phrases (flashcards, 15 minutes a day).</li>
+   <li>Homework file «Chapter 2»: Missions 1–5.</li>
+   <li>Writing: a paragraph of 80–100 words — "A night when something strange happened". Use Past Simple, Past Continuous, when / while.</li>
+   <li>Speaking: record answers to 3 questions from Round 2 (about 1 minute each) and send them to the teacher.</li></ol></div>
+  <h3 style="margin-top:28px">Save for the next chapter</h3><p class="ru">Нажми Copy и пришли текст учителю — следующая глава продолжится с этого места.</p>
+  <textarea class="code" id="code" readonly></textarea><div class="row" style="margin-top:8px"><button id="copy">Copy report and save code</button><span id="cpd" class="ru"></span></div>
+  <div class="next"><button class="ghost" data-go="13">Bonus job (if there's time)</button><button class="ghost" id="reset">Start the chapter again</button></div>
+  <div id="rbox" hidden class="q" style="margin-top:14px"><p><b>Start Chapter 2 again?</b> Progress goes back to the start of this chapter.</p><button id="ry">Restart</button> <button class="ghost" id="rn">Keep</button></div></div></section>`,
+ enter:()=>voice('n8'),
+ bind(){const code=btoa(unescape(encodeURIComponent(JSON.stringify({ch:2,legend:S.legend,earned:S.earned,perks:S.perks,name:S.name,rep:S.rep,cash:S.cash,crew:S.crew,gear:S.gear,route:S.route,res:S.res,hw:S.hw,speak:S.speak}))));
+  const HW={all:{yes:'all 7 done',part:'some missing',no:'not done'},mist:{low:'0–2',mid:'3–6',high:'7+'},rep7:{fail:'Failed',good:'Good',exc:'Excellent'}};
+  const sp=SPEAK.map((q,i)=>`${i+1}:${S.speak[i]||'—'}`).join(' ');
+  const rpt=`MAGIC HEIST · Chapter 2 · ${S.name}
+Rank: ${rankOf(S.rep)} · Rep ${S.rep} · £${S.cash}
+Crew: ${S.crew.join(', ')||'—'} · Route: ${S.route?ROUTES[S.route].name:'—'}
+Gear: ${S.gear.join(', ')||'—'}
+Legend stars: ${S.legend||0}
+Rewards earned (give them): ${S.earned.join(' | ')||'—'}
+Rank rewards now: ${S.perks.map(k=>PERKS.find(p=>p[0]===k)[1]).join(', ')||'—'}${S.usedTip?" (informant's tip used)":''}${S.usedSecond?' (second chance used)':''}
+Homework: ${S.hw.all?HW.all[S.hw.all]:'—'} · mistakes ${S.hw.mist?HW.mist[S.hw.mist]:'—'} · Mission 7 ${S.hw.rep7?HW.rep7[S.hw.rep7]:'—'}
+Old debts: ${S.res.debts??'—'}/6 · Words: ${S.res.words??'—'}/6 · Grammar: ${S.res.gram??'—'}/12 · Statement: ${S.res.stmt??'—'}/8 first try
+Reading T/F/NG: ${S.res.read??'—'}/8 · Listening Part 1: ${S.res.listen??'—'}/8 · Alibi failed: ${S.sdFails} · Bonus: ${S.res.bonus??'—'}/8
+Speaking Part 1: ${sp}
+MISTAKES:
+${S.log.map(x=>'• '+x).join('\n')||'none'}
+SAVE CODE: ${code}`;
+  $('code').value=rpt;
+  $('copy').onclick=async()=>{try{await navigator.clipboard.writeText(rpt);$('cpd').textContent='Copied.'}catch(e){$('code').select();$('cpd').textContent='Copy failed — select the text and copy it by hand.'}};
+  $('reset').onclick=()=>{$('rbox').hidden=false};$('rn').onclick=()=>{$('rbox').hidden=true};
+  $('ry').onclick=()=>{const snd=S.sound,b=S.base;S=blank();S.sound=snd;if(b){Object.assign(S,JSON.parse(b));S.base=b;S.loaded=true}save();hud();go(0)}}},
+
+{id:'bonus',t:"Bonus · Hale's notebook",min:0,html:()=>`<section class="stage"><div class="wrap">
+  <p class="kicker">Bonus job · only if there's time</p><h2>Hale's notebook</h2>
+  ${say('bonus','Finch','"One more job, Boss. Hale dropped a page from his notebook, and it\'s full of mistakes. Police officers can\'t write either. Fix it, and the cash is yours."')}
+  <p class="ru">В каждом предложении одна ошибка. Нажми на неправильное слово. Нашёл: +5 Rep и +£30. Промах: −10. Потом скажи вслух, как правильно.</p>
+  <div id="bbox"></div></div></section>`,
+ enter:()=>voice('bonus'),
+ bind(){let i=0,sc=0;const draw=()=>{if(i>=BONUS.length){S.res.bonus=sc;save();if(sc>=6)gear('Police whistle');$('bbox').innerHTML=`<div class="q"><h3>${sc}/8</h3><p>${sc>=6?'You get the <b>Police whistle</b>. Finch: "Useful. Very useful."':'Finch: "Half the cash is still cash, Boss."'}</p><div class="next"><button data-go="12">Back to results</button></div></div>`;return}
+   const b=BONUS[i],toks=b[0].split(' ');let missed=false;
+   $('bbox').innerHTML=`<div class="q"><div class="prog">${BONUS.map((_,k)=>`<i class="${k<i?'y':k===i?'c':''}"></i>`).join('')}</div><div class="words">${toks.map((t,k)=>`<button data-k="${k}">${esc(t)}</button>`).join('')}</div><div class="ex" id="bex"></div><div class="next" id="bn" hidden><button id="bnb">Next</button></div></div>`;
+   document.querySelectorAll('.words button').forEach(x=>x.onclick=()=>{if($('bn').hidden===false)return;const w=x.textContent.replace(/[.!?,]/g,'');
+    if(w===b[1]){x.classList.add('good');sGood();if(!missed){sc++;rep(5);cash(30)}$('bex').innerHTML=`<b style="color:var(--ok)">Fixed:</b> ${esc(b[0].replace(b[1],b[2]))}`;$('bex').classList.add('on');$('bn').hidden=false;document.querySelectorAll('.words button').forEach(z=>z.disabled=true)}
+    else{x.classList.add('bad');x.disabled=true;sBad();if(!missed){rep(-10);logMiss('Bonus',b[0],w,b[1]+' → '+b[2])}missed=true}});
+   $('bnb').onclick=()=>{i++;draw()}};draw()}}
+];
+
+/* ---------- router ---------- */
+$('jump').innerHTML=STAGES.map((s,i)=>`<option value="${i}">${esc(s.t)}${s.min?' · '+s.min+' min':''}</option>`).join('');
+function go(i){i=Math.max(0,Math.min(STAGES.length-1,+i));if(i===10&&!S.route)i=9;S.stage=i;save();VO.pause();const st=STAGES[i];
+  $('app').innerHTML=st.html();$('jump').value=i;window.scrollTo(0,0);sClick();st.bind?.();if(i>0)st.enter?.();
+  if(location.hash.slice(1)!==st.id)history.replaceState(null,'','#'+st.id)}
+document.addEventListener('click',e=>{const v=e.target.closest('[data-vo]');if(v){voice(v.dataset.vo);return}
+  const w=e.target.closest('[data-say]');if(w){e.stopPropagation();VO.pause();if(S.sound){VO=new Audio('audio/'+w.dataset.say+'.mp3');VO.play().catch(()=>{})}return}
+  const g=e.target.closest('[data-go]');if(g)go(+g.dataset.go)});
+$('jump').onchange=e=>go(e.target.value);
+$('snd').onclick=()=>{S.sound=!S.sound;if(!S.sound)VO.pause();hud()};
+const h=location.hash.slice(1),hi=STAGES.findIndex(s=>s.id===h);
+hud();go(hi>=0?hi:S.stage||0);
+}
+</script>
+</body>
+</html>
