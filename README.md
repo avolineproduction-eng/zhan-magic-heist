@@ -21,7 +21,7 @@ When all four are done he gets a stamp and a report (scores, every mistake, his 
 
 | # | Date | Chapter | Topics | Result |
 |---|------|---------|--------|--------|
-| 2 | 2026-12-22 | [The Break-in](lessons/2026-12-22-chapter-2-the-break-in/) | Past Simple vs Continuous, when / while, used to, police words; IELTS Listening Part 1, Reading T/F/NG, Speaking Part 1 | — |
+| 2 | 2026-12-20 | [The Break-in](lessons/2026-12-22-chapter-2-the-break-in/) | Past Simple vs Continuous, when / while, used to, police words; IELTS Listening Part 1, Reading T/F/NG, Speaking Part 1 | Fixer · Rep 341 · £150 · rooftop route |
 | 1 | 2026-12-19 | [The Crew](lessons/2026-12-19-chapter-1-the-crew/) | Present Simple vs Continuous, stative verbs, -ed / -ing, make / do, gang slang | Runner · Rep 160 · recruited Barnaby |
 
 Each chapter lives in `lessons/YYYY-MM-DD-name/` with `img/`, `audio/` and `materials/` (homework and reference sheet PDFs). Results and save codes are in [results.md](results.md).
