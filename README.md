@@ -4,6 +4,19 @@ One-on-one English lessons for Zhan, built as a story campaign: Zhan is the boss
 
 Site: https://avolineproduction-eng.github.io/zhan-magic-heist/
 
+## The Daily Job
+
+Daily homework site: https://avolineproduction-eng.github.io/zhan-magic-heist/daily/
+
+Every day (from 20 December 2026 to the exam) Zhan gets a new set of four jobs, about 25–30 minutes:
+
+1. **Word Drop**: 4 new IELTS words + a test that brings back old words (1, 3, 7, 14 and 30 days later). After the 156-word bank runs out, it brings back the words he gets wrong most.
+2. **Grammar Lock**: 6 questions on the topic of the day (14 topics in rotation, including his Chapter 1 mistakes: much / many, make / do, used to, agreement).
+3. **Wiretap**: IELTS Listening Part 1 style: spelled surnames, phone numbers, dates, prices, postcodes, times, addresses (new numbers every day, read by the browser voice).
+4. **The big job** by weekday: Mon & Thu Reading T/F/NG · Tue Speaking Part 1 · Wed Writing Task 1 (bar chart) · Fri Speaking Part 2 · Sat Writing Task 2 (intro + body paragraph) · Sun clean-up of the week's mistakes + sentence dictation.
+
+When all four are done he gets a stamp and a report (scores, every mistake, his writing) to copy into WhatsApp. Progress is saved in his browser; Settings has the exam date and a backup code. Content lives in `daily/data.js`.
+
 ## Chapters
 
 | # | Date | Chapter | Topics | Result |

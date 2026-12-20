@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Daily Job · Zhan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#15101b;--bg2:#1f1828;--bg3:#2a2135;--ink:#f3ecdf;--mute:#b4a9bd;--gold:#e6b85c;--act:#c9303f;--ok:#5fbf8a;--bad:#e4606d;--line:#3b2f48}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Manrope,system-ui,sans-serif}
+h1,h2,h3{font-family:"Playfair Display",Georgia,serif;line-height:1.1;margin:0 0 .4em}
+a{color:var(--gold)}
+button{font:inherit;cursor:pointer}
+.wrap{max-width:980px;margin:0 auto;padding:0 18px}
+.hero{background:linear-gradient(90deg,#15101bf5 0%,#15101bd0 55%,#15101b60),url(../assets/cover.jpg) center/cover;border-bottom:2px solid var(--line)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) 150px;gap:24px;align-items:center;padding-block:34px}
+.hero img{width:150px;height:150px;border-radius:50%;object-fit:cover;object-position:50% 20%;border:3px solid var(--gold)}
+.kick{color:var(--gold);font-weight:800;margin:0 0 4px;letter-spacing:.02em}
+h1{font-size:clamp(38px,6vw,60px);font-weight:900}
+.say{font-style:italic;color:var(--mute);max-width:52ch;margin:.3em 0 0}
+.top{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:22px 0}
+.top div{background:var(--bg2);border:2px solid var(--line);border-radius:14px;padding:12px 14px}
+.top b{display:block;font-family:"Playfair Display";font-size:30px;color:var(--gold);line-height:1.15}
+.top small{color:var(--mute);font-size:14px}
+.strip{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 22px}
+.strip span{width:34px;height:34px;border-radius:8px;display:grid;place-items:center;font-size:12px;background:var(--bg2);border:2px solid var(--line);color:var(--mute)}
+.strip span.on{background:var(--gold);border-color:var(--gold);color:#241a10;font-weight:800}
+.strip span.today{outline:2px solid var(--act);outline-offset:2px}
+.jobs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-bottom:26px}
+.job{text-align:left;background:var(--bg2);border:2px solid var(--line);border-radius:16px;padding:16px 18px;color:var(--ink);display:grid;gap:4px;position:relative}
+.job:hover{border-color:var(--gold)}
+.job.open{border-color:var(--act)}
+.job .n{font-size:13px;font-weight:800;color:var(--gold);letter-spacing:.06em;text-transform:uppercase}
+.job h3{font-size:24px;margin:0}
+.job p{margin:0;color:var(--mute);font-size:15px}
+.job .st{position:absolute;top:14px;right:16px;font-weight:800;font-size:14px;color:var(--mute)}
+.job.done .st{color:var(--ok)}
+.panel{background:var(--bg2);border:2px solid var(--line);border-radius:18px;padding:22px;margin-bottom:26px}
+.panel[hidden]{display:none}
+.panel h2{font-size:30px}
+.intro{color:var(--mute);margin-top:0}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:14px 0}
+.wcard{background:var(--bg3);border-radius:14px;padding:14px 16px;border-left:4px solid var(--gold)}
+.wcard b{font-size:21px;font-family:"Playfair Display"}
+.wcard p{margin:4px 0 0}
+.wcard .ex{color:var(--mute);font-style:italic}
+.q{background:var(--bg3);border-radius:14px;padding:16px;margin:12px 0}
+.q .txt{font-size:19px;margin-bottom:10px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opt{background:var(--bg);color:var(--ink);border:2px solid var(--line);border-radius:10px;padding:8px 16px}
+.opt:hover:not(:disabled){border-color:var(--gold)}
+.opt.right{border-color:var(--ok);background:#1d3a2a}
+.opt.wrong{border-color:var(--bad);background:#3e1d24}
+.opt:disabled{cursor:default}
+.fb{margin-top:8px;font-size:15px}
+.fb.ok{color:var(--ok)}.fb.no{color:var(--bad)}
+.btn{background:var(--act);color:#fff;border:0;border-radius:12px;padding:11px 20px;font-weight:800}
+.btn:hover{filter:brightness(1.12)}
+.btn.ghost{background:transparent;border:2px solid var(--line);color:var(--ink)}
+.btn.gold{background:var(--gold);color:#241a10}
+.btn:disabled{opacity:.45;cursor:default;filter:none}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:12px}
+input[type=text],textarea,input[type=date],select{font:inherit;color:var(--ink);background:var(--bg);border:2px solid var(--line);border-radius:10px;padding:9px 12px;width:100%}
+input[type=text]:focus,textarea:focus{outline:none;border-color:var(--gold)}
+textarea{min-height:260px;line-height:1.6;resize:vertical}
+.ans{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;margin-top:8px}
+.passage{background:var(--bg3);border-radius:14px;padding:18px;line-height:1.75;font-size:18px}
+.tfng{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.tfng .opts .opt{padding:6px 12px;font-size:15px}
+.timer{font-family:"Playfair Display";font-size:34px;color:var(--gold)}
+.cue{background:#f3ecdf;color:#241a10;border-radius:12px;padding:18px 22px;font-size:18px}
+.cue ul{margin:6px 0 0}
+.chart{background:#f7f2e8;border-radius:12px;padding:10px;margin:12px 0}
+.wc{color:var(--mute);font-size:15px}
+.diff ins{background:#1d3a2a;color:var(--ok);text-decoration:none;padding:0 3px;border-radius:4px}
+.diff del{background:#3e1d24;color:var(--bad);padding:0 3px;border-radius:4px}
+.done-box{border:2px dashed var(--gold);border-radius:16px;padding:20px;margin-bottom:26px;text-align:center}
+.report{font:14px/1.5 ui-monospace,Consolas,monospace;min-height:220px}
+details{background:var(--bg2);border:2px solid var(--line);border-radius:14px;padding:12px 16px;margin-bottom:60px}
+summary{font-weight:800;cursor:pointer}
+.small{font-size:14px;color:var(--mute)}
+.tip{background:#2b2213;border-left:4px solid var(--gold);border-radius:10px;padding:10px 14px;font-size:15px;margin:10px 0}
+.score{font-weight:800;color:var(--gold)}
+@media(max-width:700px){.hero .wrap{grid-template-columns:1fr}.hero img{display:none}.top{grid-template-columns:repeat(2,minmax(0,1fr))}.jobs,.cards{grid-template-columns:1fr}.tfng{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="hero"><div class="wrap">
+<div>
+<p class="kick"><a href="../" style="text-decoration:none">The Magic Heist</a> · daily training</p>
+<h1>The Daily Job</h1>
+<p id="dateLine" style="font-weight:800;margin:.2em 0"></p>
+<p class="say" id="finchSay"></p>
+</div>
+<img src="../assets/finch.jpg" alt="Finch">
+</div></header>
+
+<main class="wrap">
+<div class="top">
+<div><small>Day</small><b id="sDay">1</b><small id="sFocus"></small></div>
+<div><small>Until IELTS</small><b id="sLeft">—</b><small id="sExam"></small></div>
+<div><small>Streak</small><b id="sStreak">0</b><small>days in a row</small></div>
+<div><small>Stamps</small><b id="sStamps">0</b><small>jobs closed</small></div>
+</div>
+<div class="strip" id="strip"></div>
+
+<h2>Today's jobs <span class="small" style="font-family:Manrope;font-weight:600">· about 25–30 minutes</span></h2>
+<div class="jobs" id="jobs"></div>
+<section class="panel" id="panel" hidden></section>
+<div class="done-box" id="closeBox"></div>
+
+<details>
+<summary>Settings</summary>
+<p class="small">Exam date (change it when the date is booked):</p>
+<input type="date" id="examDate" style="max-width:220px">
+<p class="small" style="margin-top:16px">Voice for listening:</p>
+<select id="voiceSel" style="max-width:420px"></select>
+<div class="row"><button class="btn ghost" id="testVoice">Test the voice</button></div>
+<p class="small" style="margin-top:16px">Progress is saved in this browser. To move to another device, copy the backup code and paste it there.</p>
+<div class="row"><button class="btn ghost" id="exportBtn">Copy backup code</button><button class="btn ghost" id="importBtn">Paste backup code</button></div>
+</details>
+</main>
+
+<script src="data.js"></script>
+<script>
+(()=>{
+const B=window.BANK;
+const START=new Date(2026,11,20); // Sunday, 20 December 2026 = Day 1
+const KEY='zhanDailyJob.v1';
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+// ---------- state ----------
+let S;
+try{S=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){S={}}
+S.days=S.days||{};S.words=S.words||{};S.exam=S.exam||'2027-04-17';
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+
+// ---------- dates ----------
+const today=new Date();today.setHours(0,0,0,0);
+const dayNum=d=>Math.max(1,Math.round((d-START)/864e5)+1);
+const D=dayNum(today);
+const ORD=['','first','second','third','fourth','fifth','sixth','seventh','eighth','ninth','tenth','eleventh','twelfth','thirteenth','fourteenth','fifteenth','sixteenth','seventeenth','eighteenth','nineteenth','twentieth','twenty-first','twenty-second','twenty-third','twenty-fourth','twenty-fifth','twenty-sixth','twenty-seventh','twenty-eighth','twenty-ninth','thirtieth','thirty-first'];
+const MON=['January','February','March','April','May','June','July','August','September','October','November','December'];
+const WD=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+const words=d=>`${WD[d.getDay()]}, the ${ORD[d.getDate()]} of ${MON[d.getMonth()]}`;
+const dateOf=n=>{const d=new Date(START);d.setDate(d.getDate()+n-1);return d};
+const wd=today.getDay();
+
+// ---------- seeded random ----------
+function rng(seed){let a=seed>>>0;return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+const shuffle=(arr,r)=>{const a=arr.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const pick=(arr,r)=>arr[Math.floor(r()*arr.length)];
+
+const T=S.days[D]=S.days[D]||{done:{},score:{},mist:[],notes:{}};
+
+// ---------- speech ----------
+let VOICE=null;
+function loadVoices(){
+  const vs=speechSynthesis.getVoices().filter(v=>/^en/i.test(v.lang));
+  const sel=$('#voiceSel');sel.innerHTML='';
+  vs.forEach((v,i)=>{const o=document.createElement('option');o.value=v.name;o.textContent=`${v.name} (${v.lang})`;sel.appendChild(o)});
+  const pref=S.voice&&vs.find(v=>v.name===S.voice);
+  VOICE=pref||vs.find(v=>/en-GB/i.test(v.lang)&&/Google|Natural|Online/i.test(v.name))||vs.find(v=>/en-GB/i.test(v.lang))||vs[0]||null;
+  if(VOICE)sel.value=VOICE.name;
+}
+if('speechSynthesis' in window){loadVoices();speechSynthesis.onvoiceschanged=loadVoices}
+function say(text,rate=0.9,pitch=1){return new Promise(res=>{
+  if(!('speechSynthesis' in window)){alert('Your browser cannot read text aloud. Please use Chrome or Edge.');return res()}
+  speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);
+  if(VOICE){u.voice=VOICE;u.lang=VOICE.lang}else u.lang='en-GB';
+  let done=false;const fin=()=>{if(!done){done=true;res()}};
+  u.rate=rate;u.pitch=pitch;u.onend=fin;u.onerror=fin;setTimeout(fin,text.length*110+2500);
+  try{speechSynthesis.speak(u)}catch(e){fin()}})}
+async function talk(text,rate){const parts=text.split('|');for(let i=0;i<parts.length;i++){await sayP(parts[i],rate,i%2?0.8:1.15)}}
+function sayP(t,rate,pitch){return say(t,rate,pitch)}
+$('#voiceSel').onchange=e=>{S.voice=e.target.value;save();loadVoices()};
+$('#testVoice').onclick=()=>say('Evening, boss. The job is on.');
+
+// ---------- the four jobs ----------
+const FOCUS={1:'reading',4:'reading',2:'speak1',5:'speak2',3:'task1',6:'task2',0:'cleanup'};
+const FNAME={reading:'Reading · True / False / Not Given',speak1:'Speaking · Part 1',speak2:'Speaking · Part 2',task1:'Writing · Task 1',task2:'Writing · Task 2',cleanup:'Clean-up · fix the week\u2019s mistakes'};
+const focus=FOCUS[wd];
+const JOBS=[
+ {id:'words',n:'Job 1',h:'Word Drop',p:'4 new IELTS words + a quick test with old ones. ~6 min'},
+ {id:'grammar',n:'Job 2',h:'Grammar Lock',p:'',t:''},
+ {id:'wiretap',n:'Job 3',h:'Wiretap',p:'IELTS Listening Part 1: names, numbers, dates. ~5 min'},
+ {id:'focus',n:'Job 4 · today\u2019s big job',h:FNAME[focus],p:''}
+];
+const gTopic=B.grammar[(D-1)%B.grammar.length];
+JOBS[1].p=gTopic.t+'. ~5 min';
+JOBS[3].p={reading:'Read a short text and decide: True, False or Not Given. ~8 min',speak1:'Answer four examiner questions out loud and record yourself. ~6 min',speak2:'Cue card: 1 minute to prepare, then speak for up to 2 minutes. ~5 min',task1:'Describe a bar chart: overview + main features, 100+ words. ~15 min',task2:'Introduction + one body paragraph, 120+ words. ~20 min',cleanup:'Redo the mistakes from this week + sentence dictation. ~10 min'}[focus];
+
+const LINES=["A job a day keeps the coppers away, boss.","Small jobs every day. That's how big crews are built.","The exam is a vault. We open it one lock at a time.","No days off for a boss. Well, maybe Christmas.","Every word you learn is another key on the ring.","Inspector Hale studies every day. So should we.","Sharp ears, clean grammar, quiet feet. Let's go."];
+$('#finchSay').textContent='\u201C'+LINES[D%LINES.length]+'\u201D \u2014 Finch';
+$('#dateLine').textContent=words(today);
+
+function renderTop(){
+  $('#sDay').textContent=D;$('#sFocus').textContent=FNAME[focus].split(' ·')[0];
+  const ex=new Date(S.exam+'T00:00');const left=Math.round((ex-today)/864e5);
+  $('#sLeft').textContent=left>=0?left:'—';$('#sExam').textContent=left>=0?'days · '+ex.getDate()+' '+MON[ex.getMonth()]:'exam date passed';
+  $('#examDate').value=S.exam;
+  const stamped=n=>S.days[n]&&S.days[n].stamp;
+  let st=0;for(let n=D;n>=1;n--){if(stamped(n))st++;else if(n===D)continue;else break}
+  $('#sStreak').textContent=st;
+  $('#sStamps').textContent=Object.values(S.days).filter(x=>x.stamp).length;
+  const strip=$('#strip');strip.innerHTML='';
+  for(let n=Math.max(1,D-13);n<=D;n++){const s=document.createElement('span');const d=dateOf(n);s.textContent=d.getDate();s.title=words(d);if(stamped(n))s.className='on';if(n===D)s.classList.add('today');strip.appendChild(s)}
+}
+$('#examDate').onchange=e=>{if(e.target.value){S.exam=e.target.value;save();renderTop()}};
+
+function renderJobs(){
+  const box=$('#jobs');box.innerHTML='';
+  JOBS.forEach(j=>{const b=document.createElement('button');b.className='job'+(T.done[j.id]?' done':'')+(open===j.id?' open':'');
+    const sc=T.score[j.id];
+    b.innerHTML=`<span class="n">${j.n}</span><h3>${esc(j.h)}</h3><p>${esc(j.p)}</p><span class="st">${T.done[j.id]?'\u2713 '+(sc?esc(sc):'done'):'to do'}</span>`;
+    b.onclick=()=>openJob(j.id);box.appendChild(b)});
+  renderClose();
+}
+let open=null,practice=false;
+function openJob(id){open=id;practice=!!T.done[id];renderJobs();const p=$('#panel');p.hidden=false;p.innerHTML='';
+  ({words:jobWords,grammar:jobGrammar,wiretap:jobWiretap,focus:{reading:jobReading,speak1:jobSpeak1,speak2:jobSpeak2,task1:jobTask1,task2:jobTask2,cleanup:jobCleanup}[focus]})[id](p);
+  if(practice)p.insertAdjacentHTML('afterbegin',`<div class="tip">You already did this job today (${esc(T.score[id]||'done')}). This is practice: the score won\u2019t change.</div>`);
+  p.scrollIntoView({behavior:'smooth',block:'start'})}
+function finish(id,score){if(practice){renderJobs();return}T.done[id]=true;if(score!==undefined)T.score[id]=score;save();renderJobs();renderTop()}
+function addMist(m){if(practice)return;T.mist.push(m);save()}
+
+// ---------- quiz helper ----------
+function mcq(parent,text,options,correct,onAnswer,rule){
+  const q=document.createElement('div');q.className='q';
+  q.innerHTML=`<div class="txt">${text}</div><div class="opts"></div><div class="fb"></div>`;
+  const o=q.querySelector('.opts');
+  options.forEach((op,i)=>{const b=document.createElement('button');b.className='opt';b.textContent=op;
+    b.onclick=()=>{o.querySelectorAll('button').forEach(x=>x.disabled=true);
+      const ok=i===correct;b.classList.add(ok?'right':'wrong');o.children[correct].classList.add('right');
+      const fb=q.querySelector('.fb');fb.className='fb '+(ok?'ok':'no');
+      fb.textContent=(ok?'Correct. ':'Not quite. ')+(rule||'');onAnswer(ok,op)};o.appendChild(b)});
+  parent.appendChild(q);return q}
+
+// ---------- JOB 1: words ----------
+function wordStat(w){return S.words[w]=S.words[w]||{seen:0,wrong:0,day:0}}
+function newWordsFor(n){
+  const per=4,start=(n-1)*per;
+  if(start+per<=B.words.length)return B.words.slice(start,start+per);
+  // bank finished: bring back the words he gets wrong most
+  const r=rng(n*31);
+  const scored=B.words.map(w=>({w,s:(S.words[w.w]?S.words[w.w].wrong*3-S.words[w.w].seen:0)+r()}));
+  return scored.sort((a,b)=>b.s-a.s).slice(0,per).map(x=>x.w);
+}
+function jobWords(p){
+  const r=rng(D*101+1);const fresh=newWordsFor(D);
+  const old=[];[1,3,7,14,30].forEach(k=>{if(D-k>=1)newWordsFor(D-k).forEach(w=>{if(!fresh.includes(w)&&!old.includes(w))old.push(w)})});
+  const oldPick=shuffle(old.sort((a,b)=>(wordStat(b.w).wrong-wordStat(a.w).wrong)),r).slice(0,old.length?2:0);
+  const test=shuffle(fresh.concat(oldPick),r);
+  p.innerHTML=`<h2>Word Drop</h2><p class="intro">Learn the four new words. Press 🔊 to hear them. Then take the test (${test.length} questions).</p><div class="cards"></div><div class="row"><button class="btn" id="startTest">Start the test</button></div><div id="test"></div>`;
+  const cards=p.querySelector('.cards');
+  fresh.forEach(w=>{const c=document.createElement('div');c.className='wcard';
+    c.innerHTML=`<b>${esc(w.w)}</b> <button class="btn ghost" style="padding:2px 10px">🔊</button><p>${esc(w.m)}</p><p class="ex">${esc(w.ex)}</p>`;
+    c.querySelector('button').onclick=()=>say(w.w+'. '+w.ex);cards.appendChild(c)});
+  p.querySelector('#startTest').onclick=e=>{e.target.disabled=true;cards.style.opacity=.35;
+    const box=p.querySelector('#test');let right=0,n=0;
+    test.forEach((w,i)=>{
+      const re=new RegExp(w.w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'i');
+      const blank=esc(w.ex.replace(re,'_____'));
+      const others=shuffle(B.words.filter(x=>x.w!==w.w),rng(D*7+i)).slice(0,3).map(x=>x.w);
+      const opts=shuffle(others.concat(w.w),rng(D*13+i));
+      mcq(box,`${i+1}. ${blank}`,opts,opts.indexOf(w.w),(ok,chosen)=>{n++;const st=wordStat(w.w);st.seen++;st.day=D;
+        if(ok)right++;else{st.wrong++;addMist({k:'word',w:w.w,txt:`Word: ${w.ex.replace(re,'___')} → "${chosen}" (correct: ${w.w})`})}
+        save();if(n===test.length)finish('words',`${right}/${test.length}`)},`(${w.w}: ${w.m})`)});
+  };
+}
+
+// ---------- JOB 2: grammar ----------
+function jobGrammar(p){
+  const r=rng(D*211+2);const items=shuffle(gTopic.items.map((x,i)=>({...x,id:i})),r).slice(0,6);
+  p.innerHTML=`<h2>Grammar Lock</h2><p class="intro"><b>${esc(gTopic.t)}</b>. Six locks. One mistake and the alarm rings. Read the rule after each answer.</p><div id="g"></div>`;
+  let right=0,n=0;const box=p.querySelector('#g');
+  items.forEach((it,i)=>mcq(box,`${i+1}. ${esc(it.q).replace('___','<b style="color:var(--gold)">_____</b>')}`,it.o,it.a,(ok,ch)=>{n++;
+    if(ok)right++;else addMist({k:'gram',t:(D-1)%B.grammar.length,id:it.id,txt:`Grammar: ${it.q} → "${ch}" (correct: ${it.o[it.a]})`});
+    if(n===items.length)finish('grammar',`${right}/${items.length}`)},it.r));
+}
+
+// ---------- JOB 3: wiretap (listening part 1) ----------
+const DIG=['oh','one','two','three','four','five','six','seven','eight','nine'];
+function speakDigits(s){const out=[];for(let i=0;i<s.length;i++){if(s[i]===' '){out.push(',');continue}if(s[i+1]===s[i]&&s[i+2]!==s[i]){out.push('double '+DIG[+s[i]]);i++}else out.push(DIG[+s[i]])}return out.join(' ')}
+const NUMW=['zero','one','two','three','four','five','six','seven','eight','nine','ten','eleven','twelve','thirteen','fourteen','fifteen','sixteen','seventeen','eighteen','nineteen'];
+const TENS=['','','twenty','thirty','forty','fifty','sixty','seventy','eighty','ninety'];
+const numW=n=>n<20?NUMW[n]:n<100?TENS[Math.floor(n/10)]+(n%10?'-'+NUMW[n%10]:''):n<1000?NUMW[Math.floor(n/100)]+' hundred'+(n%100?' and '+numW(n%100):''):String(n);
+const SURN=['Whitlock','Thornbury','Ashford','Blackwell','Pemberton','Hargreaves','Fairweather','Lockwood','Kingsley','Marlowe','Holloway','Cartwright','Greenhill','Bellamy','Rutherford','Waverley','Crowther','Summerfield','Dalloway','Ellsworth'];
+const FIRST=['Daniel','Sophie','Oliver','Emma','Harry','Grace','Jack','Lucy'];
+const STREET=['Kingsley Road','Mill Lane','Baker Street','Church Street','Park Avenue','Station Road','Hill Crescent','Victoria Street'];
+function genWire(n){
+  const r=rng(n*977+3);const kinds=shuffle(['name','phone','date','price','post','time','addr'],r).slice(0,5);
+  return kinds.map(k=>{
+    if(k==='name'){const s=pick(SURN,r);const f=pick(FIRST,r);
+      const sp=s.toUpperCase().split('').map((c,i,a)=>c).join(', ');
+      return {k,ask:'Write the customer\u2019s SURNAME.',speech:`Can I have your name, please?|Yes, it's ${f} ${s}.|How do you spell your surname?|${sp}.`,ans:s,check:v=>norm(v)===norm(s)}}
+    if(k==='phone'){let d='07';for(let i=0;i<9;i++)d+=Math.floor(r()*10);const g=d.slice(0,5)+' '+d.slice(5);
+      return {k,ask:'Write the PHONE NUMBER.',speech:`And what's the best number to call you on?|It's ${speakDigits(g)}.`,ans:g,check:v=>v.replace(/\D/g,'')===d}}
+    if(k==='date'){const m=Math.floor(r()*12),dd=1+Math.floor(r()*28);
+      return {k,ask:'Write the DATE (number + month), e.g. 14 May.',speech:`When would you like to start?|On the ${ORD[dd]} of ${MON[m]}, please.`,ans:`${dd} ${MON[m]}`,check:v=>{const x=v.toLowerCase();const num=(x.match(/\d+/)||[])[0];return +num===dd&&x.includes(MON[m].toLowerCase().slice(0,3))}}}
+    if(k==='price'){const pd=5+Math.floor(r()*90),pc=[0,25,50,75,99,20,40][Math.floor(r()*7)];
+      const sp=pc?`${numW(pd)} pounds ${numW(pc)}`:`${numW(pd)} pounds`;const a=pc?`£${pd}.${String(pc).padStart(2,'0')}`:`£${pd}`;
+      return {k,ask:'Write the PRICE.',speech:`How much does the course cost?|It's ${sp}${pc?'':' exactly'}.`,ans:a,check:v=>{const m=v.replace(/,/g,'.').match(/(\d+)(?:\.(\d{1,2}))?/);if(!m)return false;return +m[1]===pd&&(+(m[2]||0)===pc)}}}
+    if(k==='post'){const L='ABCDEFGHJKLMNPRSTW';const a=pick(['SW','SE','NW','EC','WC','N','E','W'],r)+(1+Math.floor(r()*19));const b=Math.floor(r()*9+1)+L[Math.floor(r()*L.length)]+L[Math.floor(r()*L.length)];
+      const spk=s=>s.split('').map(c=>/\d/.test(c)?NUMW[+c]:c).join(', ');
+      return {k,ask:'Write the POSTCODE.',speech:`And the postcode?|It's ${spk(a)}, ${spk(b)}.`,ans:a+' '+b,check:v=>v.toUpperCase().replace(/[^A-Z0-9]/g,'')===(a+b)}}
+    if(k==='time'){const h=7+Math.floor(r()*12),mm=[0,15,30,45][Math.floor(r()*4)];const h12=h>12?h-12:h;
+      const sp=mm===0?`${numW(h12)} o'clock`:mm===15?`a quarter past ${numW(h12)}`:mm===30?`half past ${numW(h12)}`:`a quarter to ${numW(h12%12+1)}`;
+      const pm=h>=12;const a=`${h12}:${String(mm).padStart(2,'0')}`;
+      return {k,ask:'Write the TIME, e.g. 7:30.',speech:`What time does the tour start?|It starts at ${sp} in the ${h<12?'morning':h<17?'afternoon':'evening'}.`,ans:a+(pm?' pm':' am'),check:v=>{const m=v.match(/(\d{1,2})[:.](\d{2})/)||v.match(/^\s*(\d{1,2})\s*(?:am|pm|o)?/i);if(!m)return false;const hh=+m[1],mi=+(m[2]||0);return mi===mm&&(hh===h||hh===h12)}}}
+    if(k==='addr'){const num=10+Math.floor(r()*180),st=pick(STREET,r);
+      return {k,ask:'Write the ADDRESS (number + street).',speech:`What's your address?|It's ${numW(num)}, ${st}.`,ans:`${num} ${st}`,check:v=>{const m=v.match(/\d+/);return m&&+m[0]===num&&norm(v).includes(norm(st.split(' ')[0]))}}}
+  });
+}
+function norm(s){return String(s).toLowerCase().replace(/[^a-z0-9]/g,'')}
+function jobWiretap(p){
+  const items=genWire(D);
+  p.innerHTML=`<h2>Wiretap</h2><p class="intro">We are listening to phone calls. Each call can be played <b>twice</b>. In the real exam you hear it only once, so try to catch it the first time. Spelling counts.</p>
+  <div class="tip">IELTS tips: 0 can be said as \u201Coh\u201D. \u201CDouble seven\u201D = 77. Write numbers as digits.</div><div id="w"></div>`;
+  const box=p.querySelector('#w');let n=0,right=0;
+  items.forEach((it,i)=>{const q=document.createElement('div');q.className='q';let plays=0;
+    q.innerHTML=`<div class="txt">${i+1}. ${esc(it.ask)}</div><div class="row" style="margin-top:0"><button class="btn gold">▶ Play</button><span class="small">plays left: 2</span></div><div class="ans"><input type="text" placeholder="your answer" autocomplete="off" spellcheck="false"><button class="btn">Check</button></div><div class="fb"></div>`;
+    const play=q.querySelector('.btn.gold'),left=q.querySelector('.small'),inp=q.querySelector('input'),chk=q.querySelector('.ans .btn');
+    play.onclick=async()=>{if(plays>=2)return;plays++;left.textContent='plays left: '+(2-plays);play.disabled=true;await talk(it.speech,0.88);play.disabled=plays>=2};
+    const check=()=>{if(!inp.value.trim())return;inp.disabled=chk.disabled=true;play.disabled=true;n++;
+      const ok=it.check(inp.value);const fb=q.querySelector('.fb');fb.className='fb '+(ok?'ok':'no');
+      fb.textContent=ok?'Correct. Got it on tape.':`Correct answer: ${it.ans}`;
+      if(ok)right++;else addMist({k:'wire',txt:`Wiretap: ${it.ask} → "${inp.value}" (correct: ${it.ans})`});
+      if(n===items.length)finish('wiretap',`${right}/${items.length}`)};
+    chk.onclick=check;inp.onkeydown=e=>{if(e.key==='Enter')check()};box.appendChild(q)});
+}
+
+// ---------- JOB 4: focus ----------
+function weekIndex(){return Math.floor((D-1)/7)}
+function jobReading(p){
+  const idx=(weekIndex()*2+(wd===4?1:0))%B.reading.length;const R=B.reading[idx];
+  p.innerHTML=`<h2>Reading: ${esc(R.title)}</h2><p class="intro">Read the text. Do the statements agree with it? Try to finish in 8 minutes. <span class="timer" id="rt" style="font-size:22px;margin-left:8px">8:00</span></p>
+  <div class="tip"><b>TRUE</b> = the text says the same thing. <b>FALSE</b> = the text says the opposite. <b>NOT GIVEN</b> = the text says nothing about it. Don\u2019t use your own knowledge!</div>
+  <div class="passage">${esc(R.text)}</div><div id="rq" style="margin-top:14px"></div>`;
+  timer(p.querySelector('#rt'),480);
+  const box=p.querySelector('#rq');let n=0,right=0;const L={T:'TRUE',F:'FALSE',NG:'NOT GIVEN'};
+  R.q.forEach(([s,a],i)=>{const row=document.createElement('div');row.className='tfng';
+    row.innerHTML=`<div>${i+1}. ${esc(s)}<div class="fb"></div></div><div class="opts"></div>`;const o=row.querySelector('.opts');
+    ['T','F','NG'].forEach(k=>{const b=document.createElement('button');b.className='opt';b.textContent=L[k];
+      b.onclick=()=>{o.querySelectorAll('button').forEach(x=>x.disabled=true);const ok=k===a;b.classList.add(ok?'right':'wrong');
+        [...o.children][['T','F','NG'].indexOf(a)].classList.add('right');n++;if(ok)right++;else addMist({k:'read',txt:`Reading (${R.title}): "${s}" → ${L[k]} (correct: ${L[a]})`});
+        const fb=row.querySelector('.fb');fb.className='fb '+(ok?'ok':'no');fb.textContent=ok?'Correct.':`It's ${L[a]}.`;
+        if(n===R.q.length)finish('focus',`${right}/${R.q.length}`)};o.appendChild(b)});box.appendChild(row)});
+}
+function timer(el,sec,onEnd){let t=sec;const f=()=>{el.textContent=Math.floor(t/60)+':'+String(t%60).padStart(2,'0')};f();
+  const id=setInterval(()=>{t--;f();if(t<=0){clearInterval(id);el.style.color='var(--bad)';onEnd&&onEnd()}},1000);return()=>clearInterval(id)}
+
+// recorder
+async function recorder(holder,maxSec,onDone){
+  holder.innerHTML=`<div class="row" style="margin-top:6px"><button class="btn">● Record</button><span class="timer" style="font-size:22px">0:00</span><span class="small"></span></div><div class="rec"></div>`;
+  const b=holder.querySelector('.btn'),tm=holder.querySelector('.timer'),info=holder.querySelector('.small'),out=holder.querySelector('.rec');
+  let mr=null,chunks=[],t=0,iv=null;
+  const stop=()=>{if(mr&&mr.state==='recording'){mr.stop();clearInterval(iv)}};
+  b.onclick=async()=>{
+    if(mr&&mr.state==='recording'){stop();return}
+    try{const st=await navigator.mediaDevices.getUserMedia({audio:true});mr=new MediaRecorder(st);chunks=[];t=0;
+      mr.ondataavailable=e=>chunks.push(e.data);
+      mr.onstop=()=>{st.getTracks().forEach(x=>x.stop());const blob=new Blob(chunks,{type:mr.mimeType||'audio/webm'});const url=URL.createObjectURL(blob);
+        out.innerHTML=`<audio controls src="${url}" style="width:100%;margin-top:8px"></audio><div class="row" style="margin-top:6px"><a class="small" download="Zhan_day${D}_speaking.webm" href="${url}">Download the recording (to send to Vladimir)</a></div>`;
+        b.textContent='● Record again';onDone&&onDone(t)};
+      mr.start();b.textContent='■ Stop';info.textContent='recording\u2026';
+      iv=setInterval(()=>{t++;tm.textContent=Math.floor(t/60)+':'+String(t%60).padStart(2,'0');if(t>=maxSec){stop();info.textContent='time is up'}else info.textContent='recording\u2026'},1000);
+    }catch(e){info.textContent='No microphone. Answer out loud and press \u201CI answered\u201D.';
+      if(!holder.querySelector('.alt')){const a=document.createElement('button');a.className='btn ghost alt';a.textContent='I answered';a.onclick=()=>{a.disabled=true;onDone&&onDone(0)};holder.querySelector('.row').appendChild(a)}}
+  };
+}
+function selfCheck(parent,items,onAll){const box=document.createElement('div');box.className='q';box.innerHTML='<div class="txt">Check yourself honestly:</div>';
+  items.forEach(t=>{const l=document.createElement('label');l.style.display='block';l.innerHTML=`<input type="checkbox"> ${esc(t)}`;box.appendChild(l)});
+  const row=document.createElement('div');row.className='row';const b=document.createElement('button');b.className='btn';b.textContent='Close this job';row.appendChild(b);box.appendChild(row);
+  b.onclick=()=>{const n=[...box.querySelectorAll('input')].filter(x=>x.checked).length;b.disabled=true;onAll(n,items.length)};parent.appendChild(box);return b}
+
+function jobSpeak1(p){
+  const P=B.part1[(weekIndex()*1+D)%B.part1.length];
+  p.innerHTML=`<h2>Speaking Part 1: ${esc(P.topic)}</h2><p class="intro">The examiner asks a question. Answer in 2\u20133 sentences: <b>answer + reason + example</b>. Up to 40 seconds each.</p>
+  <div class="tip">Not just \u201CYes, I do.\u201D Better: \u201CYes, I do. I listen to music every day, especially on the bus, because it helps me relax.\u201D</div><div id="sq"></div>`;
+  const box=p.querySelector('#sq');let done=0;
+  P.q.forEach((qq,i)=>{const q=document.createElement('div');q.className='q';
+    q.innerHTML=`<div class="txt">${i+1}. ${esc(qq)} <button class="btn ghost" style="padding:2px 10px">🔊</button></div><div class="r"></div>`;
+    q.querySelector('button').onclick=()=>say(qq);let counted=false;
+    recorder(q.querySelector('.r'),40,()=>{if(!counted){counted=true;done++;if(done===P.q.length)last()}});box.appendChild(q)});
+  function last(){selfCheck(box,['My answers were 2\u20133 sentences, not one word.','I gave reasons (because\u2026, so\u2026).','I used the right tense (I live / I used to / I have never\u2026).','I didn\u2019t stop for long silences.'],(n,t)=>{T.notes.focus=`Part 1 "${P.topic}" recorded, self-check ${n}/${t}`;finish('focus',`self ${n}/${t}`)})}
+}
+function jobSpeak2(p){
+  const C=B.part2[(weekIndex())%B.part2.length];
+  p.innerHTML=`<h2>Speaking Part 2</h2><div class="cue"><b>${esc(C.t)}</b><br>You should say:<ul>${C.p.map(x=>'<li>'+esc(x)+'</li>').join('')}</ul></div>
+  <div class="row"><button class="btn gold" id="prep">Start 1 minute to prepare</button><span class="timer" id="pt">1:00</span></div>
+  <textarea id="notes" placeholder="Notes: key words only (no full sentences)" style="min-height:110px;margin-top:10px"></textarea>
+  <div id="talk" style="margin-top:12px"></div>`;
+  p.querySelector('#prep').onclick=e=>{e.target.disabled=true;say('You have one minute to prepare.');timer(p.querySelector('#pt'),60,()=>say('Please start speaking now.'))};
+  const talk=p.querySelector('#talk');talk.innerHTML='<div class="txt" style="font-weight:800">Now speak for up to 2 minutes (try for at least 1:30):</div><div class="r"></div>';
+  let shown=false;
+  recorder(talk.querySelector('.r'),120,(t)=>{T.notes.focus=`Part 2 "${C.t}" `+(t?`recorded ${Math.floor(t/60)}:${String(t%60).padStart(2,'0')}`:'answered without recording');save();if(shown)return;shown=true;
+    selfCheck(talk,['I spoke for at least 1 minute 30 seconds.','I covered all the points on the card.','I used past tenses correctly when telling the story.','I used linking words (first, then, after that, because).'],(n,tt)=>{T.notes.focus+=`, self-check ${n}/${tt}`;finish('focus',`self ${n}/${tt}`)})});
+}
+function writer(p,minWords,sec,onSubmit){
+  const w=document.createElement('div');
+  w.innerHTML=`<div class="row"><button class="btn gold">Start the timer</button><span class="timer">${Math.floor(sec/60)}:00</span></div>
+  <textarea placeholder="Write here\u2026" spellcheck="false" style="margin-top:10px"></textarea><div class="row"><span class="wc">0 words</span><button class="btn" disabled>Hand it in</button></div>`;
+  p.appendChild(w);const ta=w.querySelector('textarea'),wc=w.querySelector('.wc'),sub=w.querySelector('.btn:not(.gold)');
+  if(T.notes.draft)ta.value=T.notes.draft;
+  const upd=()=>{const n=(ta.value.trim().match(/\S+/g)||[]).length;wc.textContent=n+' words'+(n<minWords?` (need ${minWords})`:' \u2713');sub.disabled=n<minWords;T.notes.draft=ta.value;save()};
+  ta.oninput=upd;upd();
+  w.querySelector('.btn.gold').onclick=e=>{e.target.disabled=true;timer(w.querySelector('.timer'),sec)};
+  sub.onclick=()=>{sub.disabled=true;ta.disabled=true;const n=(ta.value.trim().match(/\S+/g)||[]).length;T.notes.writing=ta.value.trim();onSubmit(n)};
+}
+function jobTask1(p){
+  const tpl=B.task1[weekIndex()%B.task1.length];const r=rng(D*331+4);
+  const val=()=>{const v=tpl.min+r()*(tpl.max-tpl.min);return tpl.max>100?Math.round(v/10)*10:Math.round(v)};
+  const data=tpl.cats.map(c=>[val(),val()]);
+  const max=Math.max(...data.flat());const top=Math.ceil(max/(max>100?100:10))*(max>100?100:10);
+  const W=640,H=320,pl=60,pb=60,pt=20,cw=(W-pl-20)/tpl.cats.length;
+  let svg=`<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="bar chart" style="font-family:Manrope,sans-serif">`;
+  for(let i=0;i<=5;i++){const y=pt+(H-pt-pb)*(1-i/5);svg+=`<line x1="${pl}" x2="${W-20}" y1="${y}" y2="${y}" stroke="#d8cfbf"/><text x="${pl-8}" y="${y+4}" font-size="12" text-anchor="end" fill="#555">${Math.round(top*i/5)}</text>`}
+  data.forEach((d,i)=>{d.forEach((v,j)=>{const h=(H-pt-pb)*v/top,x=pl+cw*i+cw*.15+j*cw*.35;svg+=`<rect x="${x}" y="${H-pb-h}" width="${cw*.33}" height="${h}" fill="${j?'#c9303f':'#3a5a8c'}" rx="3"/>`});
+    svg+=`<text x="${pl+cw*i+cw/2}" y="${H-pb+18}" font-size="13" text-anchor="middle" fill="#222">${esc(tpl.cats[i])}</text>`});
+  svg+=`<rect x="${pl}" y="${H-22}" width="12" height="12" fill="#3a5a8c"/><text x="${pl+18}" y="${H-12}" font-size="13" fill="#222">${tpl.years[0]}</text><rect x="${pl+90}" y="${H-22}" width="12" height="12" fill="#c9303f"/><text x="${pl+108}" y="${H-12}" font-size="13" fill="#222">${tpl.years[1]}</text><text x="12" y="${pt+(H-pt-pb)/2}" font-size="12" fill="#555" transform="rotate(-90 12 ${pt+(H-pt-pb)/2})" text-anchor="middle">${esc(tpl.unit)}</text></svg>`;
+  T.notes.chart=tpl.title+': '+tpl.cats.map((c,i)=>`${c} ${data[i][0]}→${data[i][1]}`).join(', ');save();
+  p.innerHTML=`<h2>Writing Task 1</h2><p class="intro">The chart shows <b>${esc(tpl.title.charAt(0).toLowerCase()+tpl.title.slice(1))}</b> in ${tpl.years[0]} and ${tpl.years[1]}. Summarise the information by selecting and reporting the main features, and make comparisons where relevant. <b>Today: at least 100 words, 15 minutes.</b></p>
+  <div class="chart">${svg}</div>
+  <div class="tip">Plan: <b>1)</b> Paraphrase the title (The bar chart compares\u2026). <b>2)</b> Overview: the biggest change or the highest category (Overall, \u2026). <b>3)</b> Details with numbers: rose from \u2026 to \u2026, whereas \u2026. Don\u2019t give your opinion.</div>`;
+  writer(p,100,900,n=>finish('focus',`${n} words`));
+}
+function jobTask2(p){
+  const q=B.task2[weekIndex()%B.task2.length];
+  p.innerHTML=`<h2>Writing Task 2</h2><div class="cue">${esc(q)}</div>
+  <p class="intro" style="margin-top:12px"><b>Today: introduction + ONE body paragraph, at least 120 words, 20 minutes.</b> Vladimir will check it.</p>
+  <div class="tip"><b>Introduction</b>: paraphrase the question + your opinion (In my opinion, \u2026 / I partly agree\u2026). <b>Body</b>: topic sentence \u2192 explain why \u2192 example (For instance, \u2026) \u2192 result (As a result, \u2026).</div>`;
+  writer(p,120,1200,n=>finish('focus',`${n} words`));
+}
+function jobCleanup(p){
+  const mist=[];for(let n=D-6;n<D;n++){const d=S.days[n];if(d)d.mist.forEach(m=>{if(m.k==='word'||m.k==='gram')mist.push(m)})}
+  const r=rng(D*17);const redo=shuffle(mist,r).slice(0,8);
+  if(redo.length<4){shuffle(D>1?B.words.slice(0,Math.min(B.words.length,(D-1)*4)):newWordsFor(D),r).slice(0,4-redo.length).forEach(w=>redo.push({k:'word',w:w.w}))}
+  const sents=shuffle(B.sentences,rng(D*19)).slice(0,3);
+  p.innerHTML=`<h2>Clean-up</h2><p class="intro">Sunday: no new words. We fix this week\u2019s mistakes and do sentence dictation. ${mist.length?'':'(No mistakes this week \u2014 so here are some old words.)'}</p><div id="cm"></div><h3 style="margin-top:20px">Dictation</h3><p class="intro">Listen and write the whole sentence. Two plays.</p><div id="cd"></div>`;
+  const box=p.querySelector('#cm');let total=redo.length+sents.length,n=0,right=0;
+  const tick=ok=>{n++;if(ok)right++;if(n===total)finish('focus',`${right}/${total}`)};
+  redo.forEach((m,i)=>{
+    if(m.k==='word'){const w=B.words.find(x=>x.w===m.w);if(!w){total--;return}const re=new RegExp(w.w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'i');
+      const opts=shuffle(shuffle(B.words.filter(x=>x.w!==w.w),rng(D+i)).slice(0,3).map(x=>x.w).concat(w.w),rng(D*3+i));
+      mcq(box,`${esc(w.ex.replace(re,'_____'))}`,opts,opts.indexOf(w.w),(ok,ch)=>{const st=wordStat(w.w);st.seen++;if(!ok){st.wrong++;addMist({k:'redo',txt:`Clean-up word: ${w.w} → "${ch}"`})}save();tick(ok)},`(${w.w}: ${w.m})`)}
+    else{const it=B.grammar[m.t].items[m.id];mcq(box,esc(it.q).replace('___','<b style="color:var(--gold)">_____</b>'),it.o,it.a,(ok,ch)=>{if(!ok)addMist({k:'redo',txt:`Clean-up grammar: ${it.q} → "${ch}"`});tick(ok)},it.r)}
+  });
+  const db=p.querySelector('#cd');
+  sents.forEach((s,i)=>{const q=document.createElement('div');q.className='q';let plays=0;
+    q.innerHTML=`<div class="row" style="margin-top:0"><button class="btn gold">▶ Play ${i+1}</button></div><div class="ans"><input type="text" placeholder="write the sentence" autocomplete="off" spellcheck="false"><button class="btn">Check</button></div><div class="fb diff"></div>`;
+    const pl=q.querySelector('.gold'),inp=q.querySelector('input'),ck=q.querySelector('.ans .btn');
+    pl.onclick=async()=>{if(plays>=2)return;plays++;pl.disabled=true;await say(s,0.85);pl.disabled=plays>=2};
+    const go=()=>{if(!inp.value.trim())return;inp.disabled=ck.disabled=pl.disabled=true;
+      const a=s.toLowerCase().replace(/[^a-z0-9' ]/g,'').split(/\s+/),b=inp.value.toLowerCase().replace(/[^a-z0-9' ]/g,'').split(/\s+/).filter(Boolean);
+      const got=a.filter(w=>{const k=b.indexOf(w);if(k>-1){b.splice(k,1);return true}return false}).length;
+      const ok=got===a.length&&b.length===0;
+      q.querySelector('.fb').innerHTML=(ok?'<span style="color:var(--ok)">Perfect.</span> ':`<span style="color:var(--bad)">${got}/${a.length} words.</span> `)+'Correct: <b>'+esc(s)+'</b>';
+      if(!ok)addMist({k:'dict',txt:`Dictation: "${inp.value}" (correct: ${s})`});tick(ok)};
+    ck.onclick=go;inp.onkeydown=e=>{if(e.key==='Enter')go()};db.appendChild(q)});
+}
+
+// ---------- close the day / report ----------
+function report(){
+  const L=[`DAILY JOB \u00B7 Day ${D} \u00B7 ${words(today)} \u00B7 Zhan`,`Streak: ${$('#sStreak').textContent} \u00B7 Stamps: ${$('#sStamps').textContent}`,
+  `Word Drop: ${T.score.words||'\u2014'} \u00B7 Grammar (${gTopic.t}): ${T.score.grammar||'\u2014'} \u00B7 Wiretap: ${T.score.wiretap||'\u2014'}`,
+  `${FNAME[focus]}: ${T.score.focus||'\u2014'}${T.notes.focus?' \u00B7 '+T.notes.focus:''}`];
+  if(T.mist.length){L.push('MISTAKES:');T.mist.forEach(m=>L.push('\u2022 '+m.txt))}else L.push('MISTAKES: none');
+  if(focus==='task1'&&T.notes.chart)L.push('CHART: '+T.notes.chart);
+  if(T.notes.writing){L.push('WRITING:');L.push(T.notes.writing)}
+  return L.join('\n')}
+function renderClose(){
+  const box=$('#closeBox');const all=JOBS.every(j=>T.done[j.id]);
+  if(all&&!T.stamp){T.stamp=true;save();renderTop()}
+  if(!all){const left=JOBS.filter(j=>!T.done[j.id]).length;box.innerHTML=`<h3>Close the job</h3><p class="small">${left} job${left>1?'s':''} left. When all four are done, you get today\u2019s stamp and a report for Vladimir.</p>`;return}
+  box.innerHTML=`<h3>\u2713 Job closed. Stamp earned.</h3><p class="small">Copy the report and send it to Vladimir on WhatsApp. ${['task1','task2'].includes(focus)?'Your writing is inside the report.':''}${['speak1','speak2'].includes(focus)?'You can also send him your recording.':''}</p>
+  <textarea class="report" readonly></textarea><div class="row" style="justify-content:center"><button class="btn gold" id="cp">Copy report</button><a class="btn ghost" id="wa" target="_blank" rel="noopener" style="text-decoration:none">Open WhatsApp</a></div>`;
+  const txt=report();box.querySelector('textarea').value=txt;
+  box.querySelector('#wa').href='https://wa.me/?text='+encodeURIComponent(txt);
+  box.querySelector('#cp').onclick=async e=>{try{await navigator.clipboard.writeText(txt)}catch(_){box.querySelector('textarea').select();document.execCommand('copy')}e.target.textContent='Copied \u2713'};
+}
+
+// ---------- backup ----------
+$('#exportBtn').onclick=async e=>{const code=btoa(unescape(encodeURIComponent(JSON.stringify(S))));try{await navigator.clipboard.writeText(code);e.target.textContent='Copied \u2713'}catch(_){prompt('Copy this code:',code)}};
+$('#importBtn').onclick=()=>{const c=prompt('Paste the backup code:');if(!c)return;try{const o=JSON.parse(decodeURIComponent(escape(atob(c.trim()))));if(!o.days)throw 0;localStorage.setItem(KEY,JSON.stringify(o));location.reload()}catch(_){alert('This code doesn\u2019t work. Check that you copied all of it.')}};
+
+save();renderTop();renderJobs();
+})();
+</script>
+</body>
+</html>
