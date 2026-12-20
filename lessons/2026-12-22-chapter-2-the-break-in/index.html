@@ -187,6 +187,7 @@ const blank=()=>({legend:0,earned:[],perks:[],usedSecond:false,usedTip:false,nam
 let S=blank();
 try{const s=JSON.parse(localStorage.getItem(KEY));if(s)S=Object.assign(blank(),s)}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+if(/[?&]tip=reset/.test(location.search)){S.usedTip=false;save();history.replaceState(null,'',location.pathname);setTimeout(()=>{try{toast("Informant's tip is back")}catch(e){}},600)}
 window.claude?.hot?.snapshot?.(()=>S);
 
 /* ---------- sound ---------- */
